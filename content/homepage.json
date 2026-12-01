@@ -36,28 +36,59 @@
         "interval": 9000,
         "transition": 2000,
         "autoplay": true,
-        "fit": "cover"
+        "fit": "cover",
+        "zoom": 1,
+        "positionX": 50,
+        "positionY": 50,
+        "videoMuted": true,
+        "videoLoop": true
+      },
+      "responsive": {
+        "breakpoints": {
+          "mobile": 600,
+          "tablet": 1024
+        },
+        "desktop": {
+          "inherit": true,
+          "settings": {}
+        },
+        "tablet": {
+          "inherit": true,
+          "settings": {}
+        },
+        "mobile": {
+          "inherit": true,
+          "settings": {}
+        }
       },
       "items": [
         {
           "id": "wallpaper-1",
           "assetId": "butchers",
-          "visible": true
+          "visible": true,
+          "settings": {},
+          "responsive": {}
         },
         {
           "id": "wallpaper-2",
           "assetId": "paulo",
-          "visible": true
+          "visible": true,
+          "settings": {},
+          "responsive": {}
         },
         {
           "id": "wallpaper-3",
           "assetId": "dbs",
-          "visible": true
+          "visible": true,
+          "settings": {},
+          "responsive": {}
         },
         {
           "id": "wallpaper-4",
           "assetId": "ripped",
-          "visible": true
+          "visible": true,
+          "settings": {},
+          "responsive": {}
         }
       ]
     },
