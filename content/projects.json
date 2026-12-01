@@ -2,18 +2,6 @@
   "schemaVersion": 1,
   "projects": [
     {
-      "id": "dbs",
-      "name": "DBS",
-      "slug": "dbs",
-      "path": "client-projects/clients/dbs/index.html",
-      "mediaFolder": "images/clients/dbs/",
-      "accentColor": "#ffdc00",
-      "layout": "custom",
-      "management": "legacy",
-      "visible": true,
-      "order": 0
-    },
-    {
       "id": "fishtank",
       "name": "FISHTANK",
       "slug": "fishtank",
@@ -23,7 +11,8 @@
       "layout": "custom",
       "management": "legacy",
       "visible": true,
-      "order": 1
+      "order": 0,
+      "updatedAt": "2026-12-01T19:52:05.259Z"
     },
     {
       "id": "fishtank-2",
@@ -35,11 +24,24 @@
       "accentColor": "#c76b28",
       "layout": "modular",
       "management": "managed",
-      "visible": false,
-      "order": 2,
+      "visible": true,
+      "order": 1,
       "status": "draft",
       "createdAt": "2026-12-01T19:29:14.126Z",
-      "updatedAt": "2026-12-01T19:39:32.801Z"
+      "updatedAt": "2026-12-01T19:52:05.260Z"
+    },
+    {
+      "id": "dbs",
+      "name": "DBS",
+      "slug": "dbs",
+      "path": "client-projects/clients/dbs/index.html",
+      "mediaFolder": "images/clients/dbs/",
+      "accentColor": "#ffdc00",
+      "layout": "custom",
+      "management": "legacy",
+      "visible": true,
+      "order": 2,
+      "updatedAt": "2026-12-01T19:52:05.260Z"
     }
   ]
 }
