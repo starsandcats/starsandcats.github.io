@@ -28,7 +28,37 @@
       "order": 1,
       "status": "draft",
       "createdAt": "2026-12-01T19:29:14.126Z",
-      "updatedAt": "2026-12-01T19:52:05.260Z"
+      "updatedAt": "2026-12-01T20:23:24.597Z",
+      "cover": {
+        "path": "images/clients/fishtank/jetphoto.jpg",
+        "alt": "jetphoto",
+        "responsive": {
+          "desktop": {
+            "inherit": false,
+            "fit": "cover",
+            "aspectRatio": "4:3",
+            "zoom": 1,
+            "positionX": 50,
+            "positionY": 50
+          },
+          "tablet": {
+            "inherit": true,
+            "fit": "cover",
+            "aspectRatio": "4:3",
+            "zoom": 1,
+            "positionX": 50,
+            "positionY": 50
+          },
+          "mobile": {
+            "inherit": true,
+            "fit": "cover",
+            "aspectRatio": "4:3",
+            "zoom": 1,
+            "positionX": 50,
+            "positionY": 50
+          }
+        }
+      }
     },
     {
       "id": "dbs",
