@@ -1,0 +1,860 @@
+
+(() => {
+  "use strict";
+
+  const reducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  );
+
+  let content = null;
+  let slideshowTimer = null;
+  let resizeTimer = null;
+  let currentSlide = 0;
+  let currentDevice = null;
+  let paused = true;
+  let userPaused = null;
+  let lastFocused = null;
+
+  /* MEDIA PATHS */
+
+  function mediaURL(path) {
+    if (
+      typeof path !== "string" ||
+      !path.startsWith("images/") ||
+      path.includes("..") ||
+      path.includes("\\")
+    ) {
+      throw new Error("Invalid media path.");
+    }
+
+    return new URL(
+      path.split("/")
+        .map(encodeURIComponent)
+        .join("/"),
+      document.baseURI
+    ).href;
+  }
+
+  function number(value, fallback, min, max) {
+    const result = Number(value);
+
+    return Number.isFinite(result)
+      ? Math.max(min, Math.min(max, result))
+      : fallback;
+  }
+
+  /* RESPONSIVE DEVICE DETECTION */
+
+  function getDevice(section) {
+    const breakpoints =
+      section?.responsive?.breakpoints || {};
+
+    const mobile = number(
+      breakpoints.mobile,
+      600,
+      320,
+      900
+    );
+
+    const tablet = number(
+      breakpoints.tablet,
+      1024,
+      mobile + 1,
+      1600
+    );
+
+    const width = window.innerWidth;
+
+    if (width <= mobile) return "mobile";
+    if (width <= tablet) return "tablet";
+
+    return "desktop";
+  }
+
+  /* RESPONSIVE SETTINGS */
+
+  function getSectionSettings(section, device) {
+    const defaults = {
+      interval: 9000,
+      transition: 2000,
+      autoplay: true,
+      fit: "cover",
+      zoom: 1,
+      positionX: 50,
+      positionY: 50,
+      videoMuted: true,
+      videoLoop: true
+    };
+
+    const base = {
+      ...defaults,
+      ...section.settings
+    };
+
+    const desktop =
+      section.responsive?.desktop;
+
+    const desktopSettings = {
+      ...base,
+      ...(desktop?.inherit === false
+        ? desktop.settings
+        : {})
+    };
+
+    if (device === "desktop") {
+      return desktopSettings;
+    }
+
+    const profile =
+      section.responsive?.[device];
+
+    if (!profile || profile.inherit !== false) {
+      return desktopSettings;
+    }
+
+    return {
+      ...desktopSettings,
+      ...profile.settings
+    };
+  }
+
+  function getItemSettings(
+    section,
+    item,
+    device
+  ) {
+    const sectionSettings =
+      getSectionSettings(section, device);
+
+    const desktop =
+      item.responsive?.desktop;
+
+    const desktopSettings = {
+      ...item.settings,
+      ...(desktop?.inherit === false
+        ? desktop.settings
+        : {})
+    };
+
+    const profile =
+      item.responsive?.[device];
+
+    return {
+      ...sectionSettings,
+      ...desktopSettings,
+      ...(device !== "desktop" &&
+          profile?.inherit === false
+        ? profile.settings
+        : {})
+    };
+  }
+
+  /* RESPONSIVE ARTWORK ARRANGEMENT */
+
+  function getSectionItems(section, device) {
+    if (!section || section.visible === false) {
+      return [];
+    }
+
+    const desktop =
+      section.responsive?.desktop;
+
+    const profile =
+      section.responsive?.[device];
+
+    let items = section.items || [];
+
+    if (
+      desktop?.inherit === false &&
+      Array.isArray(desktop.items)
+    ) {
+      items = desktop.items;
+    }
+
+    if (
+      device !== "desktop" &&
+      profile?.inherit === false &&
+      Array.isArray(profile.items)
+    ) {
+      items = profile.items;
+    }
+
+    return items
+      .filter(item => item.visible !== false)
+      .map(item => ({
+        ...item,
+        asset: content.assets[item.assetId]
+      }))
+      .filter(item => item.asset);
+  }
+
+  /* CREATE IMAGE, GIF OR VIDEO */
+
+  function createMedia(
+    asset,
+    wallpaper = false,
+    settings = {}
+  ) {
+    const isVideo = asset.type === "video";
+
+    const media = document.createElement(
+      isVideo ? "video" : "img"
+    );
+
+    media.src = mediaURL(asset.path);
+
+    if (isVideo) {
+      media.playsInline = true;
+      media.setAttribute("playsinline", "");
+
+      media.preload =
+        wallpaper ? "metadata" : "none";
+
+      media.controls = !wallpaper;
+
+      if (wallpaper) {
+        media.muted =
+          settings.videoMuted !== false;
+
+        media.defaultMuted = media.muted;
+
+        media.loop =
+          settings.videoLoop !== false;
+      }
+
+    } else {
+      media.alt = wallpaper
+        ? ""
+        : asset.alt || "";
+
+      media.loading =
+        wallpaper ? "eager" : "lazy";
+
+      media.decoding = "async";
+      media.draggable = false;
+    }
+
+    return media;
+  }
+
+  /* ARTWORK FIT, ZOOM AND POSITION */
+
+  function applyArtworkSettings(media, settings) {
+    const fit =
+      settings.fit === "contain"
+        ? "contain"
+        : "cover";
+
+    const zoom = number(
+      settings.zoom,
+      1,
+      1,
+      3
+    );
+
+    const x = number(
+      settings.positionX,
+      50,
+      0,
+      100
+    );
+
+    const y = number(
+      settings.positionY,
+      50,
+      0,
+      100
+    );
+
+    Object.assign(media.style, {
+      width: "100%",
+      height: "100%",
+      display: "block",
+      objectFit: fit,
+      objectPosition: `${x}% ${y}%`,
+      transform: `scale(${zoom})`,
+      transformOrigin: `${x}% ${y}%`
+    });
+  }
+
+  /* WALLPAPER SLIDESHOW */
+
+  function renderWallpaper(section) {
+    const wallpaper =
+      document.querySelector(".wallpaper");
+
+    const pauseButton =
+      document.getElementById("pauseWallpaper");
+
+    if (!wallpaper || !pauseButton) return;
+
+    clearInterval(slideshowTimer);
+
+    wallpaper.querySelectorAll("video").forEach(
+      video => video.pause()
+    );
+
+    wallpaper.replaceChildren();
+
+    const device = getDevice(section);
+
+    currentDevice = device;
+
+    const items =
+      getSectionItems(section, device);
+
+    pauseButton.hidden = items.length === 0;
+
+    if (!items.length) return;
+
+    const settings =
+      getSectionSettings(section, device);
+
+    const interval = number(
+      settings.interval,
+      9000,
+      1000,
+      60000
+    );
+
+    const transition = reducedMotion.matches
+      ? 0
+      : Math.min(
+          interval,
+          number(
+            settings.transition,
+            2000,
+            0,
+            10000
+          )
+        );
+
+    const slides = items.map(item => {
+      const slide =
+        document.createElement("div");
+
+      slide.className = "slide";
+
+      slide.style.overflow = "hidden";
+
+      slide.style.transition =
+        `opacity ${transition}ms ease`;
+
+      const artworkSettings =
+        getItemSettings(
+          section,
+          item,
+          device
+        );
+
+      const media = createMedia(
+        item.asset,
+        true,
+        artworkSettings
+      );
+
+      applyArtworkSettings(
+        media,
+        artworkSettings
+      );
+
+      slide.append(media);
+      wallpaper.append(slide);
+
+      return slide;
+    });
+
+    currentSlide = 0;
+
+    paused = reducedMotion.matches ||
+      (
+        userPaused !== null
+          ? userPaused
+          : settings.autoplay === false
+      );
+
+    function updateSlides() {
+      slides.forEach((slide, index) => {
+        const active =
+          index === currentSlide;
+
+        slide.classList.toggle(
+          "active",
+          active
+        );
+
+        const video =
+          slide.querySelector("video");
+
+        if (!video) return;
+
+        if (
+          active &&
+          !paused &&
+          !document.hidden
+        ) {
+          video.play().catch(() => {
+            // Some browsers block autoplay.
+            // The slideshow can still continue.
+          });
+        } else {
+          video.pause();
+        }
+      });
+    }
+
+    function nextWallpaper() {
+      currentSlide =
+        (currentSlide + 1) % slides.length;
+
+      updateSlides();
+    }
+
+    function startWallpaper() {
+      clearInterval(slideshowTimer);
+
+      if (
+        slides.length > 1 &&
+        !paused &&
+        !document.hidden
+      ) {
+        slideshowTimer = setInterval(
+          nextWallpaper,
+          interval
+        );
+      }
+    }
+
+    function updatePauseButton() {
+      pauseButton.textContent =
+        paused ? "▶" : "Ⅱ";
+
+      pauseButton.setAttribute(
+        "aria-label",
+        paused
+          ? "Play wallpaper slideshow"
+          : "Pause wallpaper slideshow"
+      );
+    }
+
+    pauseButton.onclick = () => {
+      paused = !paused;
+      userPaused = paused;
+
+      updateSlides();
+      updatePauseButton();
+      startWallpaper();
+    };
+
+    document.onvisibilitychange = () => {
+      updateSlides();
+      startWallpaper();
+    };
+
+    updateSlides();
+    updatePauseButton();
+    startWallpaper();
+
+    console.log(
+      `STARSMANAGER slideshow: ${device}`
+    );
+  }
+
+  /* SELECTED WORK GALLERY */
+
+  function renderSelectedWork(section) {
+    const container =
+      document.getElementById("work");
+
+    const gallery =
+      container?.querySelector(".gallery");
+
+    if (!container || !gallery) return;
+
+    gallery.replaceChildren();
+
+    container.hidden =
+      !section || section.visible === false;
+
+    if (container.hidden) return;
+
+    const settings = section.settings || {};
+
+    gallery.classList.add("managed-gallery");
+
+    gallery.style.setProperty(
+      "--desktop-columns",
+      Math.round(
+        number(settings.columns, 2, 1, 6)
+      )
+    );
+
+    gallery.style.setProperty(
+      "--tablet-columns",
+      Math.round(
+        number(settings.tabletColumns, 1, 1, 4)
+      )
+    );
+
+    gallery.style.setProperty(
+      "--mobile-columns",
+      Math.round(
+        number(settings.mobileColumns, 1, 1, 3)
+      )
+    );
+
+    gallery.style.gap =
+      `${number(settings.gap, 12, 0, 80)}px`;
+
+    const items =
+      getSectionItems(section, getDevice(section));
+
+    items.forEach(item => {
+      const asset = item.asset;
+
+      const isVideo =
+        asset.type === "video";
+
+      const canEnlarge =
+        !isVideo &&
+        settings.lightbox !== false;
+
+      const card = document.createElement(
+        canEnlarge ? "button" : "div"
+      );
+
+      card.className = "gallery-item";
+
+      if (canEnlarge) {
+        card.type = "button";
+      }
+
+      const media = createMedia(asset);
+
+      media.style.width = "100%";
+      media.style.display = "block";
+
+      card.append(media);
+
+      if (canEnlarge) {
+        card.onclick = () => {
+          openLightbox(media, card);
+        };
+      }
+
+      gallery.append(card);
+    });
+  }
+
+  /* FULL-SCREEN ARTWORK VIEWER */
+
+  function openLightbox(media, trigger) {
+    const lightbox =
+      document.getElementById("lightbox");
+
+    const image =
+      document.getElementById("lightboxImage");
+
+    const close =
+      document.getElementById("lightboxClose");
+
+    if (!lightbox || !image || !close) return;
+
+    lastFocused = trigger;
+
+    image.src = media.src;
+    image.alt = media.alt;
+
+    lightbox.classList.add("active");
+
+    document.body.style.overflow = "hidden";
+
+    close.focus();
+  }
+
+  function closeLightbox() {
+    const lightbox =
+      document.getElementById("lightbox");
+
+    const image =
+      document.getElementById("lightboxImage");
+
+    if (!lightbox || !image) return;
+
+    lightbox.classList.remove("active");
+
+    image.removeAttribute("src");
+
+    document.body.style.overflow = "";
+
+    lastFocused?.focus();
+  }
+
+  function initializeLightbox() {
+    const lightbox =
+      document.getElementById("lightbox");
+
+    const close =
+      document.getElementById("lightboxClose");
+
+    if (!lightbox || !close) return;
+
+    close.onclick = closeLightbox;
+
+    lightbox.onclick = event => {
+      if (event.target === lightbox) {
+        closeLightbox();
+      }
+    };
+
+    document.addEventListener(
+      "keydown",
+      event => {
+        if (
+          event.key === "Escape" &&
+          lightbox.classList.contains("active")
+        ) {
+          closeLightbox();
+        }
+      }
+    );
+  }
+
+  /* RESPONSIVE STYLES */
+
+  function installStyles() {
+    const style =
+      document.createElement("style");
+
+    style.textContent = `
+      .wallpaper .slide {
+        overflow: hidden;
+        pointer-events: none;
+      }
+
+      .wallpaper .slide img,
+      .wallpaper .slide video {
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+
+      .gallery.managed-gallery {
+        display: grid;
+        grid-template-columns:
+          repeat(
+            var(--desktop-columns, 2),
+            minmax(0, 1fr)
+          );
+      }
+
+      .managed-gallery .gallery-item video {
+        width: 100%;
+        height: auto;
+        display: block;
+        background: #000;
+      }
+
+      [hidden] {
+        display: none !important;
+      }
+
+      @media (max-width: 1024px) {
+        .gallery.managed-gallery {
+          grid-template-columns:
+            repeat(
+              var(--tablet-columns, 1),
+              minmax(0, 1fr)
+            );
+        }
+      }
+
+      @media (max-width: 600px) {
+        .gallery.managed-gallery {
+          grid-template-columns:
+            repeat(
+              var(--mobile-columns, 1),
+              minmax(0, 1fr)
+            );
+        }
+      }
+    `;
+
+    document.head.append(style);
+  }
+
+  /* DEVICE AND ORIENTATION CHANGES */
+
+  function initializeResponsiveUpdates() {
+    window.addEventListener(
+      "resize",
+      () => {
+        clearTimeout(resizeTimer);
+
+        resizeTimer = setTimeout(() => {
+          if (!content) return;
+
+          const wallpaper =
+            content.sections.find(
+              section =>
+                section.id === "wallpaper"
+            );
+
+          if (!wallpaper) return;
+
+          const nextDevice =
+            getDevice(wallpaper);
+
+          if (nextDevice !== currentDevice) {
+            renderWallpaper(wallpaper);
+
+            renderSelectedWork(
+              content.sections.find(
+                section =>
+                  section.id === "selected-work"
+              )
+            );
+          }
+        }, 200);
+      }
+    );
+
+    reducedMotion.addEventListener(
+      "change",
+      () => {
+        const wallpaper =
+          content?.sections.find(
+            section =>
+              section.id === "wallpaper"
+          );
+
+        if (wallpaper) {
+          renderWallpaper(wallpaper);
+        }
+      }
+    );
+  }
+
+  /* CONTENT VALIDATION */
+
+  function validateContent(data) {
+    if (
+      data.schemaVersion !== 1 ||
+      data.page !== "homepage" ||
+      !Array.isArray(data.sections) ||
+      !data.assets
+    ) {
+      throw new Error(
+        "Invalid homepage content."
+      );
+    }
+
+    Object.values(data.assets).forEach(asset => {
+      mediaURL(asset.path);
+
+      if (
+        !["image", "gif", "video"]
+          .includes(asset.type)
+      ) {
+        throw new Error(
+          "Unsupported media type."
+        );
+      }
+    });
+
+    data.sections.forEach(section => {
+      if (!Array.isArray(section.items)) {
+        throw new Error(
+          "Invalid section items."
+        );
+      }
+    });
+  }
+
+  /* FALLBACK GALLERY */
+
+  function initializeFallback() {
+    document.querySelectorAll(
+      ".gallery-item"
+    ).forEach(card => {
+      const image =
+        card.querySelector("img");
+
+      if (image) {
+        card.onclick = () => {
+          openLightbox(image, card);
+        };
+      }
+    });
+
+    const pauseButton =
+      document.getElementById("pauseWallpaper");
+
+    if (pauseButton) {
+      pauseButton.hidden = true;
+    }
+  }
+
+  /* INITIALIZE CONTENT ENGINE */
+
+  async function initialize() {
+    installStyles();
+    initializeLightbox();
+
+    try {
+      const response = await fetch(
+        "content/homepage.json",
+        {
+          cache: "no-store"
+        }
+      );
+
+      if (!response.ok) {
+        throw new Error(
+          "Could not load homepage content."
+        );
+      }
+
+      const data = await response.json();
+
+      validateContent(data);
+
+      content = data;
+
+      const wallpaper =
+        content.sections.find(
+          section =>
+            section.id === "wallpaper"
+        );
+
+      const selectedWork =
+        content.sections.find(
+          section =>
+            section.id === "selected-work"
+        );
+
+      if (wallpaper) {
+        renderWallpaper(wallpaper);
+      }
+
+      renderSelectedWork(selectedWork);
+
+      initializeResponsiveUpdates();
+
+      console.log(
+        "STARSMANAGER Responsive Content Engine initialized."
+      );
+
+    } catch (error) {
+      console.error(
+        "STARSMANAGER content error:",
+        error
+      );
+
+      initializeFallback();
+    }
+  }
+
+  initialize();
+
+})();
