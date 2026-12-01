@@ -1,1 +1,224 @@
-
+{
+  "schemaVersion": 1,
+  "page": "homepage",
+  "title": "Homepage",
+  "assets": {
+    "butchers": {
+      "type": "image",
+      "path": "images/illustration/butchers.jpg",
+      "alt": "Butchers artwork"
+    },
+    "paulo": {
+      "type": "image",
+      "path": "images/illustration/paulo.jpg",
+      "alt": "Paulo artwork"
+    },
+    "dbs": {
+      "type": "image",
+      "path": "images/illustration/dbs.jpg",
+      "alt": "DBS artwork"
+    },
+    "ripped": {
+      "type": "image",
+      "path": "images/illustration/ripped.jpg",
+      "alt": "Ripped artwork"
+    }
+  },
+  "sections": [
+    {
+      "id": "wallpaper",
+      "name": "Opening Wallpaper",
+      "type": "media",
+      "layout": "slideshow",
+      "visible": true,
+      "settings": {
+        "interval": 9000,
+        "transition": 2000,
+        "autoplay": true,
+        "fit": "cover",
+        "zoom": 1,
+        "positionX": 50,
+        "positionY": 50,
+        "videoMuted": true,
+        "videoLoop": true
+      },
+      "responsive": {
+        "breakpoints": {
+          "mobile": 600,
+          "tablet": 1024
+        },
+        "desktop": {
+          "inherit": true,
+          "settings": {}
+        },
+        "tablet": {
+          "inherit": false,
+          "settings": {},
+          "items": [
+            {
+              "id": "wallpaper-1",
+              "assetId": "butchers",
+              "visible": true,
+              "settings": {},
+              "responsive": {
+                "tablet": {
+                  "inherit": false,
+                  "settings": {
+                    "positionY": 48,
+                    "zoom": 1.95,
+                    "fit": "contain",
+                    "positionX": 21
+                  }
+                }
+              }
+            },
+            {
+              "id": "wallpaper-2",
+              "assetId": "paulo",
+              "visible": true,
+              "settings": {},
+              "responsive": {}
+            },
+            {
+              "id": "wallpaper-3",
+              "assetId": "dbs",
+              "visible": true,
+              "settings": {},
+              "responsive": {}
+            },
+            {
+              "id": "wallpaper-4",
+              "assetId": "ripped",
+              "visible": true,
+              "settings": {},
+              "responsive": {}
+            }
+          ]
+        },
+        "mobile": {
+          "inherit": false,
+          "settings": {},
+          "items": [
+            {
+              "id": "wallpaper-1",
+              "assetId": "butchers",
+              "visible": true,
+              "settings": {},
+              "responsive": {
+                "mobile": {
+                  "inherit": false,
+                  "settings": {
+                    "fit": "contain",
+                    "zoom": 3,
+                    "positionX": 3,
+                    "positionY": 100
+                  }
+                }
+              }
+            },
+            {
+              "id": "wallpaper-2",
+              "assetId": "paulo",
+              "visible": true,
+              "settings": {},
+              "responsive": {
+                "mobile": {
+                  "inherit": false,
+                  "settings": {
+                    "positionX": 25,
+                    "positionY": 37,
+                    "zoom": 1
+                  }
+                }
+              }
+            },
+            {
+              "id": "wallpaper-3",
+              "assetId": "dbs",
+              "visible": true,
+              "settings": {},
+              "responsive": {}
+            },
+            {
+              "id": "wallpaper-4",
+              "assetId": "ripped",
+              "visible": true,
+              "settings": {},
+              "responsive": {}
+            }
+          ]
+        }
+      },
+      "items": [
+        {
+          "id": "wallpaper-1",
+          "assetId": "butchers",
+          "visible": true,
+          "settings": {
+            "zoom": 1.05,
+            "positionY": 0,
+            "positionX": 46
+          },
+          "responsive": {}
+        },
+        {
+          "id": "wallpaper-2",
+          "assetId": "paulo",
+          "visible": true,
+          "settings": {},
+          "responsive": {}
+        },
+        {
+          "id": "wallpaper-3",
+          "assetId": "dbs",
+          "visible": true,
+          "settings": {},
+          "responsive": {}
+        },
+        {
+          "id": "wallpaper-4",
+          "assetId": "ripped",
+          "visible": true,
+          "settings": {},
+          "responsive": {}
+        }
+      ]
+    },
+    {
+      "id": "selected-work",
+      "name": "Selected Work",
+      "type": "media",
+      "layout": "grid",
+      "visible": true,
+      "settings": {
+        "columns": 2,
+        "tabletColumns": 1,
+        "mobileColumns": 1,
+        "gap": 12,
+        "lightbox": true
+      },
+      "items": [
+        {
+          "id": "selected-1",
+          "assetId": "butchers",
+          "visible": true
+        },
+        {
+          "id": "selected-2",
+          "assetId": "paulo",
+          "visible": true
+        },
+        {
+          "id": "selected-3",
+          "assetId": "dbs",
+          "visible": true
+        },
+        {
+          "id": "selected-4",
+          "assetId": "ripped",
+          "visible": true
+        }
+      ]
+    }
+  ]
+}
