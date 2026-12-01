@@ -27,18 +27,19 @@
     },
     {
       "id": "fishtank-2",
-      "name": "FISHTANK 2",
+      "name": "FISHTANK II",
       "slug": "fishtank-2",
       "path": "client-projects/clients/fishtank-2/index.html",
       "mediaFolder": "images/clients/fishtank-2/",
       "contentPath": "content/projects/fishtank-2.json",
-      "accentColor": "#ffffff",
+      "accentColor": "#c76b28",
       "layout": "modular",
       "management": "managed",
       "visible": false,
       "order": 2,
       "status": "draft",
-      "createdAt": "2026-12-01T19:29:14.126Z"
+      "createdAt": "2026-12-01T19:29:14.126Z",
+      "updatedAt": "2026-12-01T19:39:32.801Z"
     }
   ]
 }
