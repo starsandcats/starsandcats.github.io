@@ -1,0 +1,101 @@
+
+{
+  "schemaVersion": 1,
+  "page": "homepage",
+  "title": "Homepage",
+  "assets": {
+    "butchers": {
+      "type": "image",
+      "path": "images/illustration/butchers.jpg",
+      "alt": "Butchers artwork"
+    },
+    "paulo": {
+      "type": "image",
+      "path": "images/illustration/paulo.jpg",
+      "alt": "Paulo artwork"
+    },
+    "dbs": {
+      "type": "image",
+      "path": "images/illustration/dbs.jpg",
+      "alt": "DBS artwork"
+    },
+    "ripped": {
+      "type": "image",
+      "path": "images/illustration/ripped.jpg",
+      "alt": "Ripped artwork"
+    }
+  },
+  "sections": [
+    {
+      "id": "wallpaper",
+      "name": "Opening Wallpaper",
+      "type": "media",
+      "layout": "slideshow",
+      "visible": true,
+      "settings": {
+        "interval": 9000,
+        "transition": 2000,
+        "autoplay": true,
+        "fit": "cover"
+      },
+      "items": [
+        {
+          "id": "wallpaper-1",
+          "assetId": "butchers",
+          "visible": true
+        },
+        {
+          "id": "wallpaper-2",
+          "assetId": "paulo",
+          "visible": true
+        },
+        {
+          "id": "wallpaper-3",
+          "assetId": "dbs",
+          "visible": true
+        },
+        {
+          "id": "wallpaper-4",
+          "assetId": "ripped",
+          "visible": true
+        }
+      ]
+    },
+    {
+      "id": "selected-work",
+      "name": "Selected Work",
+      "type": "media",
+      "layout": "grid",
+      "visible": true,
+      "settings": {
+        "columns": 2,
+        "tabletColumns": 1,
+        "mobileColumns": 1,
+        "gap": 12,
+        "lightbox": true
+      },
+      "items": [
+        {
+          "id": "selected-1",
+          "assetId": "butchers",
+          "visible": true
+        },
+        {
+          "id": "selected-2",
+          "assetId": "paulo",
+          "visible": true
+        },
+        {
+          "id": "selected-3",
+          "assetId": "dbs",
+          "visible": true
+        },
+        {
+          "id": "selected-4",
+          "assetId": "ripped",
+          "visible": true
+        }
+      ]
+    }
+  ]
+}
