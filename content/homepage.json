@@ -1,4 +1,3 @@
-
 {
   "schemaVersion": 1,
   "page": "homepage",
@@ -53,12 +52,101 @@
           "settings": {}
         },
         "tablet": {
-          "inherit": true,
-          "settings": {}
+          "inherit": false,
+          "settings": {},
+          "items": [
+            {
+              "id": "wallpaper-1",
+              "assetId": "butchers",
+              "visible": true,
+              "settings": {},
+              "responsive": {
+                "tablet": {
+                  "inherit": false,
+                  "settings": {
+                    "positionY": 48,
+                    "zoom": 1.95,
+                    "fit": "contain",
+                    "positionX": 21
+                  }
+                }
+              }
+            },
+            {
+              "id": "wallpaper-2",
+              "assetId": "paulo",
+              "visible": true,
+              "settings": {},
+              "responsive": {}
+            },
+            {
+              "id": "wallpaper-3",
+              "assetId": "dbs",
+              "visible": true,
+              "settings": {},
+              "responsive": {}
+            },
+            {
+              "id": "wallpaper-4",
+              "assetId": "ripped",
+              "visible": true,
+              "settings": {},
+              "responsive": {}
+            }
+          ]
         },
         "mobile": {
-          "inherit": true,
-          "settings": {}
+          "inherit": false,
+          "settings": {},
+          "items": [
+            {
+              "id": "wallpaper-1",
+              "assetId": "butchers",
+              "visible": true,
+              "settings": {},
+              "responsive": {
+                "mobile": {
+                  "inherit": false,
+                  "settings": {
+                    "fit": "contain",
+                    "zoom": 3,
+                    "positionX": 3,
+                    "positionY": 100
+                  }
+                }
+              }
+            },
+            {
+              "id": "wallpaper-2",
+              "assetId": "paulo",
+              "visible": true,
+              "settings": {},
+              "responsive": {
+                "mobile": {
+                  "inherit": false,
+                  "settings": {
+                    "positionX": 25,
+                    "positionY": 37,
+                    "zoom": 1
+                  }
+                }
+              }
+            },
+            {
+              "id": "wallpaper-3",
+              "assetId": "dbs",
+              "visible": true,
+              "settings": {},
+              "responsive": {}
+            },
+            {
+              "id": "wallpaper-4",
+              "assetId": "ripped",
+              "visible": true,
+              "settings": {},
+              "responsive": {}
+            }
+          ]
         }
       },
       "items": [
@@ -66,7 +154,11 @@
           "id": "wallpaper-1",
           "assetId": "butchers",
           "visible": true,
-          "settings": {},
+          "settings": {
+            "zoom": 1.05,
+            "positionY": 0,
+            "positionX": 46
+          },
           "responsive": {}
         },
         {
