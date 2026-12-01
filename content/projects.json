@@ -1,4 +1,3 @@
-
 {
   "schemaVersion": 1,
   "projects": [
@@ -25,6 +24,21 @@
       "management": "legacy",
       "visible": true,
       "order": 1
+    },
+    {
+      "id": "fishtank-2",
+      "name": "FISHTANK 2",
+      "slug": "fishtank-2",
+      "path": "client-projects/clients/fishtank-2/index.html",
+      "mediaFolder": "images/clients/fishtank-2/",
+      "contentPath": "content/projects/fishtank-2.json",
+      "accentColor": "#ffffff",
+      "layout": "modular",
+      "management": "managed",
+      "visible": false,
+      "order": 2,
+      "status": "draft",
+      "createdAt": "2026-12-01T19:29:14.126Z"
     }
   ]
 }
