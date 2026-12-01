@@ -1,0 +1,30 @@
+
+{
+  "schemaVersion": 1,
+  "projects": [
+    {
+      "id": "dbs",
+      "name": "DBS",
+      "slug": "dbs",
+      "path": "client-projects/clients/dbs/index.html",
+      "mediaFolder": "images/clients/dbs/",
+      "accentColor": "#ffdc00",
+      "layout": "custom",
+      "management": "legacy",
+      "visible": true,
+      "order": 0
+    },
+    {
+      "id": "fishtank",
+      "name": "FISHTANK",
+      "slug": "fishtank",
+      "path": "client-projects/clients/fishtank/index.html",
+      "mediaFolder": "images/clients/fishtank/",
+      "accentColor": "#ff0000",
+      "layout": "custom",
+      "management": "legacy",
+      "visible": true,
+      "order": 1
+    }
+  ]
+}
