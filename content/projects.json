@@ -12,7 +12,7 @@
       "management": "legacy",
       "visible": true,
       "order": 0,
-      "updatedAt": "2026-12-02T18:35:03.234Z",
+      "updatedAt": "2026-12-02T18:35:43.224Z",
       "cover": {
         "path": "images/clients/fishtank/fishtankthumbnail.jpg",
         "alt": "fishtankthumbnail",
@@ -20,7 +20,7 @@
           "desktop": {
             "inherit": false,
             "fit": "cover",
-            "aspectRatio": "4:3",
+            "aspectRatio": "16:9",
             "zoom": 1,
             "positionX": 50,
             "positionY": 50
