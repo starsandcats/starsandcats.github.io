@@ -25,11 +25,11 @@
       "accentColor": "#c76b28",
       "layout": "modular",
       "management": "managed",
-      "visible": false,
+      "visible": true,
       "order": 1,
       "status": "draft",
       "createdAt": "2026-12-01T19:29:14.126Z",
-      "updatedAt": "2026-12-02T19:25:43.604Z",
+      "updatedAt": "2026-12-02T21:05:33.150Z",
       "cover": {
         "path": "images/clients/fishtank/jetphoto.jpg",
         "alt": "jetphoto",
