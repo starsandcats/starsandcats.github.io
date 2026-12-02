@@ -56,9 +56,9 @@
       "management": "managed",
       "visible": false,
       "order": 1,
-      "status": "draft",
+      "status": "archived",
       "createdAt": "2026-12-01T19:29:14.126Z",
-      "updatedAt": "2026-12-02T19:14:11.330Z",
+      "updatedAt": "2026-12-02T19:25:34.773Z",
       "cover": {
         "path": "images/clients/fishtank/jetphoto.jpg",
         "alt": "jetphoto",
@@ -89,8 +89,9 @@
           }
         }
       },
-      "archived": false,
-      "restoredAt": "2026-12-02T19:14:11.330Z"
+      "archived": true,
+      "restoredAt": "2026-12-02T19:14:11.330Z",
+      "archivedAt": "2026-12-02T19:25:34.773Z"
     },
     {
       "id": "dbs",
