@@ -54,11 +54,11 @@
       "accentColor": "#c76b28",
       "layout": "modular",
       "management": "managed",
-      "visible": true,
+      "visible": false,
       "order": 1,
-      "status": "draft",
+      "status": "archived",
       "createdAt": "2026-12-01T19:29:14.126Z",
-      "updatedAt": "2026-12-02T18:15:16.826Z",
+      "updatedAt": "2026-12-02T19:14:03.603Z",
       "cover": {
         "path": "images/clients/fishtank/jetphoto.jpg",
         "alt": "jetphoto",
@@ -88,7 +88,9 @@
             "positionY": 50
           }
         }
-      }
+      },
+      "archived": true,
+      "archivedAt": "2026-12-02T19:14:03.603Z"
     },
     {
       "id": "dbs",
