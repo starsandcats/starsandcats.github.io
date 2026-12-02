@@ -12,37 +12,8 @@
       "management": "legacy",
       "visible": true,
       "order": 0,
-      "updatedAt": "2026-12-02T18:35:43.224Z",
-      "cover": {
-        "path": "images/clients/fishtank/fishtankthumbnail.jpg",
-        "alt": "fishtankthumbnail",
-        "responsive": {
-          "desktop": {
-            "inherit": false,
-            "fit": "cover",
-            "aspectRatio": "16:9",
-            "zoom": 1,
-            "positionX": 50,
-            "positionY": 50
-          },
-          "tablet": {
-            "inherit": true,
-            "fit": "cover",
-            "aspectRatio": "4:3",
-            "zoom": 1,
-            "positionX": 50,
-            "positionY": 50
-          },
-          "mobile": {
-            "inherit": true,
-            "fit": "cover",
-            "aspectRatio": "4:3",
-            "zoom": 1,
-            "positionX": 50,
-            "positionY": 50
-          }
-        }
-      }
+      "updatedAt": "2026-12-02T20:36:12.395Z",
+      "cover": null
     },
     {
       "id": "fishtank-2",
