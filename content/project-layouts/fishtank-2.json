@@ -57,8 +57,8 @@
       "space": 24,
       "position": {
         "desktop": {
-          "x": 6.98,
-          "y": 894,
+          "x": 20.6,
+          "y": 609,
           "width": 43.02,
           "layer": 1,
           "dimensionMode": "original",
@@ -94,8 +94,8 @@
       "positioning": "freeform",
       "position": {
         "desktop": {
-          "x": 55.33,
-          "y": 273,
+          "x": 56.1,
+          "y": 109,
           "width": 35.87,
           "layer": 6,
           "dimensionMode": "ratio",
