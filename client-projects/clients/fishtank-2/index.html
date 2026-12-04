@@ -1,4 +1,4 @@
-<!-- STARSMANAGER-OWNED:91948b4fcc9a0731770cf2385209acb64cb482c40b736332ded492e9aaf377ac -->
+<!-- STARSMANAGER-OWNED:46dbe1f4b127597f9deb9501f2c7712113041315076145ed312303e1dbfb7334 -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -56,10 +56,56 @@ h1 { font-size:clamp(32px,6vw,72px); margin:0; text-transform:uppercase; overflo
       z-index:var(--desktop-layer);
     }
 
-    .sm-freeform h2,
-    .sm-freeform p {
-      margin-top:0;
-    }
+    
+.sm-freeform h2,
+.sm-freeform p {
+  margin-top:0;
+}
+
+.sm-freeform {
+  --active-ratio:var(--desktop-ratio, auto);
+  --active-height:var(--desktop-height, auto);
+}
+
+.sm-freeform .sm-grid {
+  aspect-ratio:var(--active-ratio);
+  height:var(--active-height);
+}
+
+.sm-freeform .sm-grid img,
+.sm-freeform .sm-grid video {
+  display:block;
+  width:100%;
+  height:auto;
+}
+
+.sm-freeform.sm-dimensioned .sm-grid {
+  min-height:0;
+  grid-auto-rows:minmax(0,1fr);
+}
+
+.sm-freeform.sm-dimensioned .sm-grid img,
+.sm-freeform.sm-dimensioned .sm-grid video {
+  width:100%;
+  height:100%;
+  min-height:0;
+  object-fit:contain;
+}
+
+@media(max-width:1000px) {
+  .sm-freeform {
+    --active-ratio:var(--tablet-ratio, auto);
+    --active-height:var(--tablet-height, auto);
+  }
+}
+
+@media(max-width:600px) {
+  .sm-freeform {
+    --active-ratio:var(--mobile-ratio, auto);
+    --active-height:var(--mobile-height, auto);
+  }
+}
+
 
     @media(max-width:1000px) {
       .sm-grid {
@@ -106,6 +152,9 @@ h1 { font-size:clamp(32px,6vw,72px); margin:0; text-transform:uppercase; overflo
 <div id="project-content">
       <section
         class="sm-stacked"
+data-desktop-dimension="original"
+data-tablet-dimension="original"
+data-mobile-dimension="original"
         style="
       text-align:center;
       margin-bottom:24px;
@@ -119,6 +168,9 @@ h1 { font-size:clamp(32px,6vw,72px); margin:0; text-transform:uppercase; overflo
 
       <section
         class="sm-freeform"
+data-desktop-dimension="original"
+data-tablet-dimension="original"
+data-mobile-dimension="original"
         style="
       text-align:center;
       margin-bottom:32px;
@@ -130,16 +182,22 @@ h1 { font-size:clamp(32px,6vw,72px); margin:0; text-transform:uppercase; overflo
           --desktop-y:232px;
           --desktop-width:28.62%;
           --desktop-layer:1;
+          --desktop-ratio:auto;
+--desktop-height:auto;
         
           --tablet-x:0%;
           --tablet-y:52px;
           --tablet-width:75%;
           --tablet-layer:1;
+          --tablet-ratio:auto;
+--tablet-height:auto;
         
           --mobile-x:0%;
           --mobile-y:52px;
           --mobile-width:100%;
           --mobile-layer:1;
+          --mobile-ratio:auto;
+--mobile-height:auto;
         ">
         <div class="sm-grid"><img 
              src="/images/clients/fishtank/damielphoto.jpg"
@@ -149,6 +207,9 @@ h1 { font-size:clamp(32px,6vw,72px); margin:0; text-transform:uppercase; overflo
 
       <section
         class="sm-freeform"
+data-desktop-dimension="original"
+data-tablet-dimension="original"
+data-mobile-dimension="original"
         style="
       text-align:center;
       margin-bottom:24px;
@@ -156,20 +217,26 @@ h1 { font-size:clamp(32px,6vw,72px); margin:0; text-transform:uppercase; overflo
 --t:1;
 --m:1;
     
-          --desktop-x:38.97%;
-          --desktop-y:109px;
-          --desktop-width:34.14%;
+          --desktop-x:6.98%;
+          --desktop-y:894px;
+          --desktop-width:43.02%;
           --desktop-layer:1;
+          --desktop-ratio:auto;
+--desktop-height:auto;
         
           --tablet-x:0%;
           --tablet-y:52px;
           --tablet-width:75%;
           --tablet-layer:1;
+          --tablet-ratio:auto;
+--tablet-height:auto;
         
           --mobile-x:0%;
           --mobile-y:52px;
           --mobile-width:100%;
           --mobile-layer:1;
+          --mobile-ratio:auto;
+--mobile-height:auto;
         ">
         <div class="sm-grid"><img 
              src="/images/clients/fishtank/benphoto.jpg"
@@ -179,6 +246,9 @@ h1 { font-size:clamp(32px,6vw,72px); margin:0; text-transform:uppercase; overflo
 
       <section
         class="sm-freeform"
+data-desktop-dimension="ratio"
+data-tablet-dimension="original"
+data-mobile-dimension="original"
         style="
       text-align:center;
       margin-bottom:24px;
@@ -186,20 +256,26 @@ h1 { font-size:clamp(32px,6vw,72px); margin:0; text-transform:uppercase; overflo
 --t:1;
 --m:1;
     
-          --desktop-x:6.72%;
-          --desktop-y:76px;
+          --desktop-x:55.33%;
+          --desktop-y:273px;
           --desktop-width:35.87%;
           --desktop-layer:6;
+          --desktop-ratio:1 / 1;
+--desktop-height:auto;
         
           --tablet-x:0%;
           --tablet-y:452px;
           --tablet-width:75%;
           --tablet-layer:1;
+          --tablet-ratio:auto;
+--tablet-height:auto;
         
           --mobile-x:0%;
           --mobile-y:452px;
           --mobile-width:100%;
           --mobile-layer:1;
+          --mobile-ratio:auto;
+--mobile-height:auto;
         ">
         <div class="sm-grid"><video controls playsinline preload="metadata"
              src="/images/clients/fishtank/Fishtankseason1%20THE%20END%20.mp4"></video></div>
@@ -222,6 +298,25 @@ h1 { font-size:clamp(32px,6vw,72px); margin:0; text-transform:uppercase; overflo
         let frame = 0;
 
         function resizeCanvas() {
+
+  const device =
+    window.innerWidth <= 600
+      ? 'mobile'
+      : window.innerWidth <= 1000
+        ? 'tablet'
+        : 'desktop';
+
+  items.forEach(item => {
+
+    const mode = item.getAttribute(
+      'data-' + device + '-dimension'
+    );
+
+    item.classList.toggle(
+      'sm-dimensioned',
+      mode === 'ratio' || mode === 'custom'
+    );
+  });
           canvas.style.minHeight = '240px';
 
           let bottom = Math.max(240, canvas.offsetHeight);

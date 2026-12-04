@@ -57,10 +57,13 @@
       "space": 24,
       "position": {
         "desktop": {
-          "x": 38.97,
-          "y": 109,
-          "width": 34.14,
-          "layer": 1
+          "x": 6.98,
+          "y": 894,
+          "width": 43.02,
+          "layer": 1,
+          "dimensionMode": "original",
+          "ratioWidth": 16,
+          "ratioHeight": 9
         },
         "tablet": {
           "x": 0,
@@ -91,10 +94,13 @@
       "positioning": "freeform",
       "position": {
         "desktop": {
-          "x": 6.72,
-          "y": 76,
+          "x": 55.33,
+          "y": 273,
           "width": 35.87,
-          "layer": 6
+          "layer": 6,
+          "dimensionMode": "ratio",
+          "ratioWidth": 1,
+          "ratioHeight": 1
         },
         "tablet": {
           "x": 0,
