@@ -55,6 +55,39 @@
       "tablet": 2,
       "mobile": 1,
       "space": 24
+    },
+    {
+      "type": "video",
+      "text": "",
+      "media": [
+        "images/clients/fishtank/Fishtankseason1 THE END .mp4"
+      ],
+      "align": "center",
+      "desktop": 3,
+      "tablet": 2,
+      "mobile": 1,
+      "space": 24,
+      "positioning": "freeform",
+      "position": {
+        "desktop": {
+          "x": 22.93,
+          "y": 342,
+          "width": 53.2,
+          "layer": 6
+        },
+        "tablet": {
+          "x": 0,
+          "y": 452,
+          "width": 75,
+          "layer": 1
+        },
+        "mobile": {
+          "x": 0,
+          "y": 452,
+          "width": 100,
+          "layer": 1
+        }
+      }
     }
   ]
 }
