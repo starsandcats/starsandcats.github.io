@@ -1,4 +1,4 @@
-<!-- STARSMANAGER-OWNED:9595091c5e50b20ec033855aabaee712dcae149a47ed5894cbaf2a9c527504e1 -->
+<!-- STARSMANAGER-OWNED:98df55bc4b457ebe10f58ed0aab1e265faf69706d0c0eba8fd116519cb9404c2 -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -38,6 +38,7 @@ h1 { font-size:clamp(32px,6vw,72px); margin:0; text-transform:uppercase; overflo
       grid-template-columns:repeat(var(--d),minmax(0,1fr));
       gap:16px;
       align-items:start;
+      min-width:0;
     }
 
     .sm-grid img,
@@ -50,62 +51,79 @@ h1 { font-size:clamp(32px,6vw,72px); margin:0; text-transform:uppercase; overflo
       position:absolute;
       box-sizing:border-box;
       overflow-wrap:anywhere;
+
       left:var(--desktop-x);
       top:var(--desktop-y);
       width:var(--desktop-width);
       z-index:var(--desktop-layer);
+
+      --active-ratio:var(--desktop-ratio,auto);
+      --active-height:var(--desktop-height,auto);
+
+      --active-fit:var(--desktop-fit,contain);
+      --active-focal-x:var(--desktop-focal-x,50%);
+      --active-focal-y:var(--desktop-focal-y,50%);
+      --active-zoom:var(--desktop-zoom,1);
     }
 
-    
-.sm-freeform h2,
-.sm-freeform p {
-  margin-top:0;
-}
+    .sm-freeform h2,
+    .sm-freeform p {
+      margin-top:0;
+    }
 
-.sm-freeform {
-  --active-ratio:var(--desktop-ratio, auto);
-  --active-height:var(--desktop-height, auto);
-}
+    .sm-freeform .sm-grid {
+      aspect-ratio:var(--active-ratio);
+      height:var(--active-height);
+    }
 
-.sm-freeform .sm-grid {
-  aspect-ratio:var(--active-ratio);
-  height:var(--active-height);
-}
+    .sm-freeform .sm-media-frame {
+      position:relative;
+      width:100%;
+      min-width:0;
+      min-height:0;
+      overflow:hidden;
+      box-sizing:border-box;
+    }
 
-.sm-freeform .sm-grid img,
-.sm-freeform .sm-grid video {
-  display:block;
-  width:100%;
-  height:auto;
-}
+    .sm-freeform .sm-grid img,
+    .sm-freeform .sm-grid video {
+      display:block;
+      width:100%;
+      height:auto;
+      min-width:0;
+      min-height:0;
+      box-sizing:border-box;
 
-.sm-freeform.sm-dimensioned .sm-grid {
-  min-height:0;
-  grid-auto-rows:minmax(0,1fr);
-}
+      object-fit:var(--active-fit);
 
-.sm-freeform.sm-dimensioned .sm-grid img,
-.sm-freeform.sm-dimensioned .sm-grid video {
-  width:100%;
-  height:100%;
-  min-height:0;
-  object-fit:contain;
-}
+      object-position:
+        var(--active-focal-x)
+        var(--active-focal-y);
 
-@media(max-width:1000px) {
-  .sm-freeform {
-    --active-ratio:var(--tablet-ratio, auto);
-    --active-height:var(--tablet-height, auto);
-  }
-}
+      transform:scale(var(--active-zoom));
 
-@media(max-width:600px) {
-  .sm-freeform {
-    --active-ratio:var(--mobile-ratio, auto);
-    --active-height:var(--mobile-height, auto);
-  }
-}
+      transform-origin:
+        var(--active-focal-x)
+        var(--active-focal-y);
+    }
 
+    .sm-freeform.sm-dimensioned .sm-grid {
+      min-height:0;
+      grid-auto-rows:minmax(0,1fr);
+      align-items:stretch;
+    }
+
+    .sm-freeform.sm-dimensioned .sm-media-frame {
+      height:100%;
+      min-height:0;
+    }
+
+    .sm-freeform.sm-dimensioned .sm-grid img,
+    .sm-freeform.sm-dimensioned .sm-grid video {
+      width:100%;
+      height:100%;
+      min-height:0;
+    }
 
     @media(max-width:1000px) {
       .sm-grid {
@@ -117,6 +135,14 @@ h1 { font-size:clamp(32px,6vw,72px); margin:0; text-transform:uppercase; overflo
         top:var(--tablet-y);
         width:var(--tablet-width);
         z-index:var(--tablet-layer);
+
+        --active-ratio:var(--tablet-ratio,auto);
+        --active-height:var(--tablet-height,auto);
+
+        --active-fit:var(--tablet-fit,contain);
+        --active-focal-x:var(--tablet-focal-x,50%);
+        --active-focal-y:var(--tablet-focal-y,50%);
+        --active-zoom:var(--tablet-zoom,1);
       }
     }
 
@@ -130,6 +156,14 @@ h1 { font-size:clamp(32px,6vw,72px); margin:0; text-transform:uppercase; overflo
         top:var(--mobile-y);
         width:var(--mobile-width);
         z-index:var(--mobile-layer);
+
+        --active-ratio:var(--mobile-ratio,auto);
+        --active-height:var(--mobile-height,auto);
+
+        --active-fit:var(--mobile-fit,contain);
+        --active-focal-x:var(--mobile-focal-x,50%);
+        --active-focal-y:var(--mobile-focal-y,50%);
+        --active-zoom:var(--mobile-zoom,1);
       }
     }
   </style>
@@ -152,133 +186,238 @@ h1 { font-size:clamp(32px,6vw,72px); margin:0; text-transform:uppercase; overflo
 <div id="project-content">
       <section
         class="sm-stacked"
-data-desktop-dimension="original"
-data-tablet-dimension="original"
-data-mobile-dimension="original"
+
+        data-desktop-dimension="original"
+
+        data-tablet-dimension="original"
+
+        data-mobile-dimension="original"
+
         style="
       text-align:center;
       margin-bottom:24px;
+
       --d:1;
---t:1;
---m:1;
+
+      --t:1;
+
+      --m:1;
     ">
+
         <h2>Fishtank 2</h2>
+
       </section>
     
 
       <section
         class="sm-freeform"
-data-desktop-dimension="original"
-data-tablet-dimension="original"
-data-mobile-dimension="original"
+
+        data-desktop-dimension="custom"
+
+        data-tablet-dimension="original"
+
+        data-mobile-dimension="original"
+
         style="
       text-align:center;
       margin-bottom:32px;
+
       --d:1;
---t:1;
---m:1;
+
+      --t:1;
+
+      --m:1;
     
-          --desktop-x:8.28%;
+          --desktop-x:3.1899999999999977%;
           --desktop-y:232px;
-          --desktop-width:28.62%;
+          --desktop-width:33.71%;
           --desktop-layer:1;
+
           --desktop-ratio:auto;
---desktop-height:auto;
+
+          --desktop-height:391px;
+
+          --desktop-fit:contain;
+          --desktop-focal-x:50%;
+          --desktop-focal-y:50%;
+          --desktop-zoom:1;
         
           --tablet-x:0%;
           --tablet-y:52px;
           --tablet-width:75%;
           --tablet-layer:1;
+
           --tablet-ratio:auto;
---tablet-height:auto;
+
+          --tablet-height:auto;
+
+          --tablet-fit:contain;
+          --tablet-focal-x:50%;
+          --tablet-focal-y:50%;
+          --tablet-zoom:1;
         
           --mobile-x:0%;
           --mobile-y:52px;
           --mobile-width:100%;
           --mobile-layer:1;
+
           --mobile-ratio:auto;
---mobile-height:auto;
+
+          --mobile-height:auto;
+
+          --mobile-fit:contain;
+          --mobile-focal-x:50%;
+          --mobile-focal-y:50%;
+          --mobile-zoom:1;
         ">
-        <div class="sm-grid"><img 
+
+        <div class="sm-grid"><div class="sm-media-frame"><img
+             
              src="/images/clients/fishtank/damielphoto.jpg"
-             alt=""></div>
+             alt=""></div></div>
+
       </section>
     
 
       <section
         class="sm-freeform"
-data-desktop-dimension="original"
-data-tablet-dimension="original"
-data-mobile-dimension="original"
+
+        data-desktop-dimension="original"
+
+        data-tablet-dimension="original"
+
+        data-mobile-dimension="original"
+
         style="
       text-align:center;
       margin-bottom:24px;
+
       --d:1;
---t:1;
---m:1;
+
+      --t:1;
+
+      --m:1;
     
           --desktop-x:20.6%;
           --desktop-y:609px;
           --desktop-width:43.02%;
           --desktop-layer:1;
+
           --desktop-ratio:auto;
---desktop-height:auto;
+
+          --desktop-height:auto;
+
+          --desktop-fit:contain;
+          --desktop-focal-x:50%;
+          --desktop-focal-y:50%;
+          --desktop-zoom:1;
         
           --tablet-x:0%;
           --tablet-y:52px;
           --tablet-width:75%;
           --tablet-layer:1;
+
           --tablet-ratio:auto;
---tablet-height:auto;
+
+          --tablet-height:auto;
+
+          --tablet-fit:contain;
+          --tablet-focal-x:50%;
+          --tablet-focal-y:50%;
+          --tablet-zoom:1;
         
           --mobile-x:0%;
           --mobile-y:52px;
           --mobile-width:100%;
           --mobile-layer:1;
+
           --mobile-ratio:auto;
---mobile-height:auto;
+
+          --mobile-height:auto;
+
+          --mobile-fit:contain;
+          --mobile-focal-x:50%;
+          --mobile-focal-y:50%;
+          --mobile-zoom:1;
         ">
-        <div class="sm-grid"><img 
+
+        <div class="sm-grid"><div class="sm-media-frame"><img
+             
              src="/images/clients/fishtank/benphoto.jpg"
-             alt=""></div>
+             alt=""></div></div>
+
       </section>
     
 
       <section
         class="sm-freeform"
-data-desktop-dimension="ratio"
-data-tablet-dimension="original"
-data-mobile-dimension="original"
+
+        data-desktop-dimension="ratio"
+
+        data-tablet-dimension="original"
+
+        data-mobile-dimension="original"
+
         style="
       text-align:center;
       margin-bottom:24px;
+
       --d:1;
---t:1;
---m:1;
+
+      --t:1;
+
+      --m:1;
     
           --desktop-x:56.1%;
           --desktop-y:109px;
           --desktop-width:35.87%;
           --desktop-layer:6;
+
           --desktop-ratio:1 / 1;
---desktop-height:auto;
+
+          --desktop-height:auto;
+
+          --desktop-fit:contain;
+          --desktop-focal-x:50%;
+          --desktop-focal-y:50%;
+          --desktop-zoom:1;
         
           --tablet-x:0%;
           --tablet-y:452px;
           --tablet-width:75%;
           --tablet-layer:1;
+
           --tablet-ratio:auto;
---tablet-height:auto;
+
+          --tablet-height:auto;
+
+          --tablet-fit:contain;
+          --tablet-focal-x:50%;
+          --tablet-focal-y:50%;
+          --tablet-zoom:1;
         
           --mobile-x:0%;
           --mobile-y:452px;
           --mobile-width:100%;
           --mobile-layer:1;
+
           --mobile-ratio:auto;
---mobile-height:auto;
+
+          --mobile-height:auto;
+
+          --mobile-fit:contain;
+          --mobile-focal-x:50%;
+          --mobile-focal-y:50%;
+          --mobile-zoom:1;
         ">
-        <div class="sm-grid"><video controls playsinline preload="metadata"
-             src="/images/clients/fishtank/Fishtankseason1%20THE%20END%20.mp4"></video></div>
+
+        <div class="sm-grid"><div class="sm-media-frame"><video
+             controls
+             playsinline
+             preload="metadata"
+             src="/images/clients/fishtank/Fishtankseason1%20THE%20END%20.mp4">
+           </video></div></div>
+
       </section>
     </div>
 <!-- STARSMANAGER:PROJECT-CONTENT:END -->
@@ -287,75 +426,108 @@ data-mobile-dimension="original"
 
     <script>
       (() => {
-        const canvas = document.getElementById('project-content');
+        const canvas =
+          document.getElementById('project-content');
 
         if (!canvas) return;
 
-        const items = [...canvas.querySelectorAll('.sm-freeform')];
+        const items = [
+          ...canvas.querySelectorAll('.sm-freeform')
+        ];
 
         if (!items.length) return;
 
         let frame = 0;
 
         function resizeCanvas() {
+          const device =
+            window.innerWidth <= 600
+              ? 'mobile'
+              : window.innerWidth <= 1000
+                ? 'tablet'
+                : 'desktop';
 
-  const device =
-    window.innerWidth <= 600
-      ? 'mobile'
-      : window.innerWidth <= 1000
-        ? 'tablet'
-        : 'desktop';
+          items.forEach(item => {
+            const mode = item.getAttribute(
+              'data-' + device + '-dimension'
+            );
 
-  items.forEach(item => {
+            item.classList.toggle(
+              'sm-dimensioned',
+              mode === 'ratio' || mode === 'custom'
+            );
+          });
 
-    const mode = item.getAttribute(
-      'data-' + device + '-dimension'
-    );
-
-    item.classList.toggle(
-      'sm-dimensioned',
-      mode === 'ratio' || mode === 'custom'
-    );
-  });
           canvas.style.minHeight = '240px';
 
-          let bottom = Math.max(240, canvas.offsetHeight);
+          let bottom = Math.max(
+            240,
+            canvas.offsetHeight
+          );
 
           items.forEach(item => {
             const style = getComputedStyle(item);
 
-            const spacing = parseFloat(style.marginBottom) || 0;
+            const spacing =
+              parseFloat(style.marginBottom) || 0;
 
             bottom = Math.max(
               bottom,
-              item.offsetTop + item.offsetHeight + spacing
+              item.offsetTop +
+              item.offsetHeight +
+              spacing
             );
           });
 
-          canvas.style.minHeight = Math.ceil(bottom) + 'px';
+          canvas.style.minHeight =
+            Math.ceil(bottom) + 'px';
         }
 
         function scheduleResize() {
           cancelAnimationFrame(frame);
-          frame = requestAnimationFrame(resizeCanvas);
+
+          frame = requestAnimationFrame(
+            resizeCanvas
+          );
         }
 
         if ('ResizeObserver' in window) {
-          const observer = new ResizeObserver(scheduleResize);
+          const observer =
+            new ResizeObserver(scheduleResize);
 
-          canvas.querySelectorAll('section').forEach(item => {
-            observer.observe(item);
-          });
+          canvas.querySelectorAll('section')
+            .forEach(item => {
+              observer.observe(item);
+            });
         }
 
-        canvas.querySelectorAll('img,video').forEach(media => {
-          media.addEventListener('load', scheduleResize);
-          media.addEventListener('loadedmetadata', scheduleResize);
-          media.addEventListener('error', scheduleResize);
-        });
+        canvas.querySelectorAll('img,video')
+          .forEach(media => {
+            media.addEventListener(
+              'load',
+              scheduleResize
+            );
 
-        window.addEventListener('resize', scheduleResize);
-        window.addEventListener('load', scheduleResize);
+            media.addEventListener(
+              'loadedmetadata',
+              scheduleResize
+            );
+
+            media.addEventListener(
+              'error',
+              scheduleResize
+            );
+          });
+
+        window.addEventListener(
+          'resize',
+          scheduleResize
+        );
+
+        window.addEventListener(
+          'load',
+          scheduleResize
+        );
 
         scheduleResize();
       })();

@@ -24,10 +24,12 @@
       "space": 32,
       "position": {
         "desktop": {
-          "x": 8.28,
+          "x": 3.1899999999999977,
           "y": 232,
-          "width": 28.62,
-          "layer": 1
+          "width": 33.71,
+          "layer": 1,
+          "dimensionMode": "custom",
+          "height": 391
         },
         "tablet": {
           "x": 0,
