@@ -1,4 +1,4 @@
-<!-- STARSMANAGER-OWNED:0346f977c575d5af1ccf40af19d3ce5d5284310b71050df2354a1ca57b012ba2 -->
+<!-- STARSMANAGER-OWNED:59b9a785d59f9477e08a30aafd7b92cec133fd10a13d8984e13f03ea03e14ec8 -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -27,7 +27,66 @@ h1 { font-size:clamp(32px,6vw,72px); margin:0; text-transform:uppercase; overflo
 #project-content img,#project-content video { max-width:100%; height:auto; }
 .site-footer { text-align:center; padding:32px 16px; border-top:1px solid #333; }
 @media(max-width:700px) { .site-header { flex-direction:column; padding:20px 16px; gap:16px; } .site-nav { justify-content:center; gap:12px 18px; } }
-.sm-grid{display:grid;grid-template-columns:repeat(var(--d),minmax(0,1fr));gap:16px;align-items:start}.sm-grid img,.sm-grid video{width:100%;height:auto} @media(max-width:1000px){.sm-grid{grid-template-columns:repeat(var(--t),minmax(0,1fr))}} @media(max-width:600px){.sm-grid{grid-template-columns:repeat(var(--m),minmax(0,1fr))}}</style>
+
+    #project-content {
+      position:relative;
+      isolation:isolate;
+    }
+
+    .sm-grid {
+      display:grid;
+      grid-template-columns:repeat(var(--d),minmax(0,1fr));
+      gap:16px;
+      align-items:start;
+    }
+
+    .sm-grid img,
+    .sm-grid video {
+      width:100%;
+      height:auto;
+    }
+
+    .sm-freeform {
+      position:absolute;
+      box-sizing:border-box;
+      overflow-wrap:anywhere;
+      left:var(--desktop-x);
+      top:var(--desktop-y);
+      width:var(--desktop-width);
+      z-index:var(--desktop-layer);
+    }
+
+    .sm-freeform h2,
+    .sm-freeform p {
+      margin-top:0;
+    }
+
+    @media(max-width:1000px) {
+      .sm-grid {
+        grid-template-columns:repeat(var(--t),minmax(0,1fr));
+      }
+
+      .sm-freeform {
+        left:var(--tablet-x);
+        top:var(--tablet-y);
+        width:var(--tablet-width);
+        z-index:var(--tablet-layer);
+      }
+    }
+
+    @media(max-width:600px) {
+      .sm-grid {
+        grid-template-columns:repeat(var(--m),minmax(0,1fr));
+      }
+
+      .sm-freeform {
+        left:var(--mobile-x);
+        top:var(--mobile-y);
+        width:var(--mobile-width);
+        z-index:var(--mobile-layer);
+      }
+    }
+  </style>
 </head>
 <body>
 <header class="site-header">
@@ -44,11 +103,108 @@ h1 { font-size:clamp(32px,6vw,72px); margin:0; text-transform:uppercase; overflo
 <main>
 <div class="project-heading"><h1>FISHTANK II</h1></div>
 <!-- STARSMANAGER:PROJECT-CONTENT:START -->
-<div id="project-content"><section style="text-align:center;margin-bottom:24px;--d:3;--t:2;--m:1"><h2>Fishtank 2</h2></section>
-<section style="text-align:center;margin-bottom:24px;--d:3;--t:2;--m:1"><div class="sm-grid"><img loading="lazy" src="/images/clients/fishtank/benphoto.jpg" alt=""></div></section>
-<section style="text-align:center;margin-bottom:32px;--d:3;--t:2;--m:1"><div class="sm-grid"><img loading="lazy" src="/images/clients/fishtank/damielphoto.jpg" alt=""></div></section></div>
+<div id="project-content">
+      <section
+        class="sm-stacked"
+        style="
+      text-align:center;
+      margin-bottom:24px;
+      --d:3;
+      --t:2;
+      --m:1;
+    ">
+        <h2>Fishtank 2</h2>
+      </section>
+    
+
+      <section
+        class="sm-stacked"
+        style="
+      text-align:center;
+      margin-bottom:32px;
+      --d:3;
+      --t:2;
+      --m:1;
+    ">
+        <div class="sm-grid"><img loading="lazy"
+             src="/images/clients/fishtank/damielphoto.jpg"
+             alt=""></div>
+      </section>
+    
+
+      <section
+        class="sm-stacked"
+        style="
+      text-align:center;
+      margin-bottom:24px;
+      --d:3;
+      --t:2;
+      --m:1;
+    ">
+        <div class="sm-grid"><img loading="lazy"
+             src="/images/clients/fishtank/benphoto.jpg"
+             alt=""></div>
+      </section>
+    </div>
 <!-- STARSMANAGER:PROJECT-CONTENT:END -->
 </main>
 <footer class="site-footer"><a href="/client-projects/">Back to Client Projects</a></footer>
-</body>
+
+    <script>
+      (() => {
+        const canvas = document.getElementById('project-content');
+
+        if (!canvas) return;
+
+        const items = [...canvas.querySelectorAll('.sm-freeform')];
+
+        if (!items.length) return;
+
+        let frame = 0;
+
+        function resizeCanvas() {
+          canvas.style.minHeight = '240px';
+
+          let bottom = Math.max(240, canvas.offsetHeight);
+
+          items.forEach(item => {
+            const style = getComputedStyle(item);
+
+            const spacing = parseFloat(style.marginBottom) || 0;
+
+            bottom = Math.max(
+              bottom,
+              item.offsetTop + item.offsetHeight + spacing
+            );
+          });
+
+          canvas.style.minHeight = Math.ceil(bottom) + 'px';
+        }
+
+        function scheduleResize() {
+          cancelAnimationFrame(frame);
+          frame = requestAnimationFrame(resizeCanvas);
+        }
+
+        if ('ResizeObserver' in window) {
+          const observer = new ResizeObserver(scheduleResize);
+
+          canvas.querySelectorAll('section').forEach(item => {
+            observer.observe(item);
+          });
+        }
+
+        canvas.querySelectorAll('img,video').forEach(media => {
+          media.addEventListener('load', scheduleResize);
+          media.addEventListener('loadedmetadata', scheduleResize);
+          media.addEventListener('error', scheduleResize);
+        });
+
+        window.addEventListener('resize', scheduleResize);
+        window.addEventListener('load', scheduleResize);
+
+        scheduleResize();
+      })();
+    </script>
+  </body>
 </html>
