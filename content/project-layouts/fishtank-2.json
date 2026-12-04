@@ -22,6 +22,18 @@
       "tablet": 2,
       "mobile": 1,
       "space": 24
+    },
+    {
+      "type": "image",
+      "text": "",
+      "media": [
+        "images/clients/fishtank/damielphoto.jpg"
+      ],
+      "align": "center",
+      "desktop": 3,
+      "tablet": 2,
+      "mobile": 1,
+      "space": 32
     }
   ]
 }
