@@ -161,5 +161,14 @@
         }
       }
     }
-  ]
+  ],
+  "appearance": {
+    "page": {
+      "desktop": {
+        "gradient": "#444444",
+        "image": "images/clients/fishtank/baldvancephoto.jpg",
+        "angle": 188
+      }
+    }
+  }
 }

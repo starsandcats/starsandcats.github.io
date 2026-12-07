@@ -1,4 +1,4 @@
-<!-- STARSMANAGER-OWNED:d7b21c93905a4c0c3e25742a0f7fe760fa64ccf055247d552f9d44ec010cfd18 -->
+<!-- STARSMANAGER-OWNED:783f2f342e0fb14bdb463a1a564fd2ec4d7566b770eea89189c432c55daab9c2 -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -27,7 +27,7 @@ h1 { font-size:clamp(32px,6vw,72px); margin:0; text-transform:uppercase; overflo
 #project-content img,#project-content video { max-width:100%; height:auto; }
 .site-footer { text-align:center; padding:32px 16px; border-top:1px solid #333; }
 @media(max-width:700px) { .site-header { flex-direction:column; padding:20px 16px; gap:16px; } .site-nav { justify-content:center; gap:12px 18px; } }
-@media (min-width:1001px){#project-content > section[data-module-index="3"]>:not(.sve-resize-handle){transition:transform 600ms,filter 600ms;}@media(prefers-reduced-motion:reduce){#project-content > section[data-module-index="3"]>*{animation:none!important;transition:none!important;}}}
+@media (min-width:1001px){#project-content > section[data-module-index="3"]>:not(.sve-resize-handle){transition:transform 600ms,filter 600ms;}@media(prefers-reduced-motion:reduce){#project-content > section[data-module-index="3"]>*{animation:none!important;transition:none!important;}}}body,.site-header,#project-content>.sm-stacked{position:relative}@media (min-width:1001px){body{background-image:linear-gradient(188deg,transparent,#444444),url("/images/clients/fishtank/baldvancephoto.jpg");background-size:cover;background-repeat:no-repeat;background-position:center}}
     #project-content {
       position:relative;
       isolation:isolate;
@@ -501,119 +501,54 @@ h1 { font-size:clamp(32px,6vw,72px); margin:0; text-transform:uppercase; overflo
 <!-- STARSMANAGER:PROJECT-CONTENT:END -->
 </main>
 <footer class="site-footer"><a href="/client-projects/">Back to Client Projects</a></footer>
-
-    <script>
-      (() => {
-        const canvas =
-          document.getElementById('project-content');
-
-        if (!canvas) return;
-
-        const items = [
-          ...canvas.querySelectorAll('.sm-freeform')
-        ];
-
-        
-
-        let frame = 0;
-
-        function resizeCanvas() {
-          const device =
-            window.innerWidth <= 600
-              ? 'mobile'
-              : window.innerWidth <= 1000
-                ? 'tablet'
-                : 'desktop';
-
-          const sections = [...canvas.querySelectorAll(':scope > section')];
-          const rank = item => Number(getComputedStyle(item).getPropertyValue('--' + device + '-order'));
-          const sorted = [...sections].sort((a,b) => rank(a)-rank(b) || Number(a.dataset.moduleIndex)-Number(b.dataset.moduleIndex));
-          if (sorted.some((item,i) => item !== sections[i])) sorted.forEach(item => canvas.append(item));
-          items.forEach(item => {
-            const mode = item.getAttribute(
-              'data-' + device + '-dimension'
-            );
-
-            item.classList.toggle(
-              'sm-dimensioned',
-              mode === 'ratio' || mode === 'custom'
-            );
-          });
-
-          canvas.style.minHeight = '240px';
-
-          let bottom = Math.max(
-            240,
-            canvas.offsetHeight
-          );
-
-          items.forEach(item => {
-            const style = getComputedStyle(item);
-
-            if (style.display === 'none') return;
-            const spacing =
-              parseFloat(style.marginBottom) || 0;
-
-            bottom = Math.max(
-              bottom,
-              item.offsetTop +
-              item.offsetHeight +
-              spacing
-            );
-          });
-
-          canvas.style.minHeight =
-            Math.ceil(bottom) + 'px';
-        }
-
-        function scheduleResize() {
-          cancelAnimationFrame(frame);
-
-          frame = requestAnimationFrame(
-            resizeCanvas
-          );
-        }
-
-        if ('ResizeObserver' in window) {
-          const observer =
-            new ResizeObserver(scheduleResize);
-
-          canvas.querySelectorAll('section')
-            .forEach(item => {
-              observer.observe(item);
-            });
-        }
-
-        canvas.querySelectorAll('img,video')
-          .forEach(media => {
-            media.addEventListener(
-              'load',
-              scheduleResize
-            );
-
-            media.addEventListener(
-              'loadedmetadata',
-              scheduleResize
-            );
-
-            media.addEventListener(
-              'error',
-              scheduleResize
-            );
-          });
-
-        window.addEventListener(
-          'resize',
-          scheduleResize
-        );
-
-        window.addEventListener(
-          'load',
-          scheduleResize
-        );
-
-        scheduleResize();
-      })();
-    </script>
-  </body>
+<script>(function mountPage(win) {
+    const canvas = win.document.getElementById("project-content");
+    if (!canvas) return;
+    const sections = [...canvas.querySelectorAll(":scope > section")];
+    const device = () => win.innerWidth <= 600 ? "mobile" : win.innerWidth <= 1000 ? "tablet" : "desktop";
+    let frame = 0;
+    function resize() {
+      const active = device();
+      const ordered = [...canvas.children];
+      const rank = section => Number(win.getComputedStyle(section).getPropertyValue("--" + active + "-order"));
+      const sorted = [...sections].sort((a,b) => rank(a) - rank(b) || Number(a.dataset.moduleIndex) - Number(b.dataset.moduleIndex));
+      if (sorted.some((section, i) => section !== ordered[i])) sorted.forEach(section => canvas.append(section));
+      canvas.style.minHeight = "240px";
+      let bottom = canvas.offsetHeight;
+      for (const section of sections) {
+        if (!section.classList.contains("sm-freeform")) continue;
+        const mode = section.getAttribute("data-" + active + "-dimension");
+        section.classList.toggle("sm-dimensioned", mode === "ratio" || mode === "custom");
+        const css = win.getComputedStyle(section);
+        if (css.display !== "none") bottom = Math.max(bottom, section.offsetTop + section.offsetHeight + (parseFloat(css.marginBottom) || 0));
+      }
+      canvas.style.minHeight = Math.ceil(bottom) + "px";
+    }
+    function schedule() {
+      win.cancelAnimationFrame(frame);
+      frame = win.requestAnimationFrame(resize);
+    }
+    const observer = win.ResizeObserver ? new win.ResizeObserver(schedule) : null;
+    for (const section of sections) {
+      observer?.observe(section);
+      for (const media of section.querySelectorAll("img,video")) {
+        media.addEventListener("load", schedule);
+        media.addEventListener("loadedmetadata", schedule);
+      }
+      const img = section.querySelector("img");
+      if (!img || !["desktop","tablet","mobile"].some(d => section.hasAttribute("data-swap-" + d))) continue;
+      const original = img.getAttribute("src");
+      const reset = () => { if (img.getAttribute("src") !== original) img.src = original; };
+      section.addEventListener("pointerenter", event => {
+        if (event.pointerType === "touch") return;
+        const swap = section.getAttribute("data-swap-" + device());
+        if (swap) img.src = swap;
+      });
+      section.addEventListener("pointerleave", reset);
+      win.addEventListener("resize", reset);
+    }
+    win.addEventListener("resize", schedule);
+    win.addEventListener("load", schedule);
+    schedule();
+  })(window)</script></body>
 </html>
