@@ -95,13 +95,14 @@
       "space": 24,
       "position": {
         "desktop": {
-          "x": 34.38,
-          "y": 259,
-          "width": 43.02,
-          "layer": 1,
+          "x": 55.88000000000001,
+          "y": 45,
+          "width": 42.86,
+          "layer": 9,
           "dimensionMode": "original",
-          "ratioWidth": 16,
-          "ratioHeight": 9
+          "ratioWidth": 4,
+          "ratioHeight": 3,
+          "height": 557
         },
         "tablet": {
           "x": 0,
@@ -116,7 +117,12 @@
           "layer": 1
         }
       },
-      "positioning": "freeform"
+      "positioning": "freeform",
+      "effects": {
+        "desktop": {
+          "hover": "none"
+        }
+      }
     },
     {
       "type": "video",
@@ -132,13 +138,14 @@
       "positioning": "freeform",
       "position": {
         "desktop": {
-          "x": 7.42,
-          "y": 296,
-          "width": 47.35,
+          "x": 6.21,
+          "y": 410,
+          "width": 57.58,
           "layer": 6,
           "dimensionMode": "original",
           "ratioWidth": 1,
-          "ratioHeight": 1
+          "ratioHeight": 1,
+          "height": 376
         },
         "tablet": {
           "x": 0,
