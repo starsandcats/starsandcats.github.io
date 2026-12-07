@@ -24,8 +24,8 @@
       "space": 32,
       "position": {
         "desktop": {
-          "x": 3.1899999999999977,
-          "y": 232,
+          "x": 5.11,
+          "y": 161,
           "width": 33.71,
           "layer": 1,
           "dimensionMode": "custom",
@@ -59,8 +59,8 @@
       "space": 24,
       "position": {
         "desktop": {
-          "x": 17.84,
-          "y": 561,
+          "x": 7.65,
+          "y": 820,
           "width": 43.02,
           "layer": 1,
           "dimensionMode": "original",
@@ -95,8 +95,8 @@
       "space": 24,
       "position": {
         "desktop": {
-          "x": 55.88000000000001,
-          "y": 45,
+          "x": 43.93,
+          "y": 509,
           "width": 42.86,
           "layer": 9,
           "dimensionMode": "original",
@@ -138,8 +138,8 @@
       "positioning": "freeform",
       "position": {
         "desktop": {
-          "x": 6.21,
-          "y": 410,
+          "x": 41.39,
+          "y": 1210,
           "width": 57.58,
           "layer": 6,
           "dimensionMode": "original",
