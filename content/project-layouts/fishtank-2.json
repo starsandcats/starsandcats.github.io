@@ -59,8 +59,44 @@
       "space": 24,
       "position": {
         "desktop": {
-          "x": 20.6,
-          "y": 609,
+          "x": 17.84,
+          "y": 561,
+          "width": 43.02,
+          "layer": 1,
+          "dimensionMode": "original",
+          "ratioWidth": 16,
+          "ratioHeight": 9
+        },
+        "tablet": {
+          "x": 0,
+          "y": 52,
+          "width": 75,
+          "layer": 1
+        },
+        "mobile": {
+          "x": 0,
+          "y": 52,
+          "width": 100,
+          "layer": 1
+        }
+      },
+      "positioning": "freeform"
+    },
+    {
+      "type": "gallery",
+      "text": "",
+      "media": [
+        "images/clients/fishtank/benphoto.jpg"
+      ],
+      "align": "center",
+      "desktop": 3,
+      "tablet": 2,
+      "mobile": 1,
+      "space": 24,
+      "position": {
+        "desktop": {
+          "x": 34.38,
+          "y": 259,
           "width": 43.02,
           "layer": 1,
           "dimensionMode": "original",
@@ -96,11 +132,11 @@
       "positioning": "freeform",
       "position": {
         "desktop": {
-          "x": 56.1,
-          "y": 109,
-          "width": 35.87,
+          "x": 7.42,
+          "y": 296,
+          "width": 47.35,
           "layer": 6,
-          "dimensionMode": "ratio",
+          "dimensionMode": "original",
           "ratioWidth": 1,
           "ratioHeight": 1
         },
