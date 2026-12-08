@@ -24,8 +24,8 @@
       "space": 32,
       "position": {
         "desktop": {
-          "x": 5.11,
-          "y": 161,
+          "x": 10.94,
+          "y": 568.24,
           "width": 33.71,
           "layer": 1,
           "dimensionMode": "custom",
@@ -158,6 +158,32 @@
           "y": 452,
           "width": 100,
           "layer": 1
+        }
+      }
+    },
+    {
+      "type": "carousel",
+      "text": "",
+      "media": [
+        "images/clients/fishtank/ellaphoto.jpg",
+        "images/clients/fishtank/fish1ben.jpeg",
+        "images/clients/fishtank/fish1goldstriker.jpeg"
+      ],
+      "align": "center",
+      "desktop": 3,
+      "tablet": 3,
+      "mobile": 3,
+      "space": 70,
+      "positioning": "stacked",
+      "transforms": {
+        "desktop": {
+          "scaleX": 120,
+          "scaleY": 109
+        }
+      },
+      "responsive": {
+        "desktop": {
+          "space": 16
         }
       }
     }
