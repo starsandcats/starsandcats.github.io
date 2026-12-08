@@ -174,16 +174,41 @@
       "tablet": 3,
       "mobile": 3,
       "space": 70,
-      "positioning": "stacked",
+      "positioning": "freeform",
       "transforms": {
         "desktop": {
           "scaleX": 120,
-          "scaleY": 109
+          "scaleY": 109,
+          "fit": "fill"
         }
       },
       "responsive": {
         "desktop": {
           "space": 16
+        }
+      },
+      "hidden": {
+        "desktop": false
+      },
+      "position": {
+        "desktop": {
+          "x": 0.48,
+          "y": 58.67,
+          "width": 64.13,
+          "layer": 1,
+          "dimensionMode": "original"
+        },
+        "tablet": {
+          "x": 0,
+          "y": 52,
+          "width": 75,
+          "layer": 1
+        },
+        "mobile": {
+          "x": 0,
+          "y": 52,
+          "width": 100,
+          "layer": 1
         }
       }
     }
