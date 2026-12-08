@@ -16,54 +16,6 @@
       "cover": null
     },
     {
-      "id": "fishtank-2",
-      "name": "FISHTANK II",
-      "slug": "fishtank-2",
-      "path": "client-projects/clients/fishtank-2/index.html",
-      "mediaFolder": "images/clients/fishtank-2/",
-      "contentPath": "content/projects/fishtank-2.json",
-      "accentColor": "#c76b28",
-      "layout": "modular",
-      "management": "managed",
-      "visible": true,
-      "order": 1,
-      "status": "draft",
-      "createdAt": "2026-12-01T19:29:14.126Z",
-      "updatedAt": "2026-12-02T21:05:33.150Z",
-      "cover": {
-        "path": "images/clients/fishtank/jetphoto.jpg",
-        "alt": "jetphoto",
-        "responsive": {
-          "desktop": {
-            "inherit": false,
-            "fit": "cover",
-            "aspectRatio": "4:3",
-            "zoom": 3,
-            "positionX": 45,
-            "positionY": 44
-          },
-          "tablet": {
-            "inherit": true,
-            "fit": "cover",
-            "aspectRatio": "4:3",
-            "zoom": 1,
-            "positionX": 50,
-            "positionY": 50
-          },
-          "mobile": {
-            "inherit": true,
-            "fit": "cover",
-            "aspectRatio": "4:3",
-            "zoom": 1,
-            "positionX": 50,
-            "positionY": 50
-          }
-        }
-      },
-      "archived": false,
-      "restoredAt": "2026-12-02T19:25:43.604Z"
-    },
-    {
       "id": "dbs",
       "name": "DBS",
       "slug": "dbs",
@@ -75,6 +27,11 @@
       "visible": true,
       "order": 2,
       "updatedAt": "2026-12-01T19:52:05.260Z"
+    }
+  ],
+  "deletedProjects": [
+    {
+      "slug": "fishtank-2"
     }
   ]
 }
