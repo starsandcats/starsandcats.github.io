@@ -1,0 +1,100 @@
+{
+  "baselines": {
+    "client-projects/clients/fishtank-2/index.html": {
+      "test": null,
+      "live": null
+    },
+    "client-projects/index.html": {
+      "test": "9dceea743d92c17075d0fef63f1f66042294661a",
+      "live": "4d7355e965781f597a00b7fccf0aa9fad7437c41"
+    },
+    "illustrations/index.html": {
+      "test": "b987c53d770165cdcfd318ea9ed234470dd0d6ee",
+      "live": "ac57ff4c4f984d0aef06605f4cb8fa0dddb33b9e"
+    }
+  },
+  "testRevision": "7199864d774cb14b11935a40564d96fa744f3be9",
+  "previous": null,
+  "changes": [
+    {
+      "path": "client-projects/clients/fishtank-2/index.html",
+      "before": "65455a63b31931ae664ac5b85f613cfc10402a2a",
+      "after": null
+    },
+    {
+      "path": "client-projects/index.html",
+      "before": "bac9db0c19c7382fe62a37249e78e4b0c618997c",
+      "after": "4d7355e965781f597a00b7fccf0aa9fad7437c41"
+    },
+    {
+      "path": "content/starsmanager-project-release.json",
+      "before": null,
+      "after": "b717df420b128235cc27295bd6e7e96ed2aeb60b"
+    },
+    {
+      "path": "illustrations/index.html",
+      "before": "7734cd3f8215c4bac831ad5872b2f2b9ba885172",
+      "after": "ac57ff4c4f984d0aef06605f4cb8fa0dddb33b9e"
+    },
+    {
+      "path": "images/clients/fishtank-2/covers/118b2b09-ee74-44a8-96d0-2f79bb356b79-testlol.jpg",
+      "before": null,
+      "after": "8c6a4af06d473e5c7342dd664347b296bdb696f0"
+    },
+    {
+      "path": "images/illustration/026d672a-14af-4deb-b566-66ee967db698-testlol.jpg",
+      "before": null,
+      "after": "8c6a4af06d473e5c7342dd664347b296bdb696f0"
+    },
+    {
+      "path": "images/illustration/251651b5-7fe9-4e0a-b819-08612f2676b8-testlol.jpg",
+      "before": null,
+      "after": "8c6a4af06d473e5c7342dd664347b296bdb696f0"
+    },
+    {
+      "path": "images/illustration/28fd1c7b-c0f4-4e23-89b7-0d85ac2e967c-ubermensch_still_life.jpg",
+      "before": null,
+      "after": "509067351624d93ef820f9b528444a5f549840f1"
+    },
+    {
+      "path": "images/illustration/31053f98-a9d0-4c18-bd5e-d0c9c8778c48-testlol.jpg",
+      "before": null,
+      "after": "8c6a4af06d473e5c7342dd664347b296bdb696f0"
+    },
+    {
+      "path": "images/illustration/62678569-9b2e-4648-aece-989a4d8f3ae4-ubermensch_wish_you_were_here.jpg",
+      "before": null,
+      "after": "0821aab5057cfe2c664e09721b5de0b9a096cd41"
+    },
+    {
+      "path": "images/illustration/e7f95566-67bf-4a4b-bed7-384b0c1ac61f-ubermensch_wish_you_were_here.jpg",
+      "before": null,
+      "after": "0821aab5057cfe2c664e09721b5de0b9a096cd41"
+    },
+    {
+      "path": "images/illustration/fe3dd2c9-fddc-463c-bcda-b6d8ecd33634-ubermensch_still_life.jpg",
+      "before": null,
+      "after": "509067351624d93ef820f9b528444a5f549840f1"
+    },
+    {
+      "path": "images/illustration/justice.jpg",
+      "before": null,
+      "after": "8c6a4af06d473e5c7342dd664347b296bdb696f0"
+    },
+    {
+      "path": "images/illustration/ubermensch-still-life.jpg",
+      "before": null,
+      "after": "509067351624d93ef820f9b528444a5f549840f1"
+    },
+    {
+      "path": "images/illustration/ubermensch-wish-you-were-here.jpg",
+      "before": null,
+      "after": "0821aab5057cfe2c664e09721b5de0b9a096cd41"
+    },
+    {
+      "path": "images/starsmanager-library/published/dcbb06bc-7dd0-4a47-869b-7c05b51324fd-testlol.jpg",
+      "before": null,
+      "after": "8c6a4af06d473e5c7342dd664347b296bdb696f0"
+    }
+  ]
+}

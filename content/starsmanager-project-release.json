@@ -1,0 +1,10 @@
+{
+  "changes": [
+    {
+      "path": "client-projects/clients/fishtank-2/index.html",
+      "before": "65455a63b31931ae664ac5b85f613cfc10402a2a",
+      "after": null
+    }
+  ],
+  "previous": null
+}
