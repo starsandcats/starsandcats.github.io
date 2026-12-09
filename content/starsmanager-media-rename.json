@@ -1,29 +1,29 @@
 {
-  "source": "images/starsmanager-test/illustrations/4f2da007-7411-47f6-be4c-7f63d6b7fda3-026d672a-14af-4deb-b566-66ee967db698-testlol.jpg",
-  "destination": "images/starsmanager-test/illustrations/justice.jpg",
-  "sha": "8c6a4af06d473e5c7342dd664347b296bdb696f0",
-  "beforeRevision": "2a4175defe2f815687561112ff61c8a42b80fbec",
-  "previous": null,
+  "source": "images/starsmanager-test/illustrations/025df5c4-e992-4971-b835-897630df5925-62678569-9b2e-4648-aece-989a4d8f3ae4-ubermensch_wish_you_were_here.jpg",
+  "destination": "images/starsmanager-test/illustrations/ubermensch-wish-you-were-here.jpg",
+  "sha": "0821aab5057cfe2c664e09721b5de0b9a096cd41",
+  "beforeRevision": "0d1d9a315e11728808ea126fea08ba15118f18d1",
+  "previous": "ed099c91a331ff984653941078527689c20c0ef2",
   "files": [
     {
       "path": "illustrations/index.html",
-      "before": "76e78afef808e5582b718508d52aeced71311842",
-      "after": "f93fddb1f25fbb22abd0eaf78f2c938893d1d7e9"
+      "before": "f93fddb1f25fbb22abd0eaf78f2c938893d1d7e9",
+      "after": "c162a64238d44d5998b303380955dfc8c3ef54a8"
     },
     {
-      "path": "images/starsmanager-test/illustrations/4f2da007-7411-47f6-be4c-7f63d6b7fda3-026d672a-14af-4deb-b566-66ee967db698-testlol.jpg",
-      "before": "8c6a4af06d473e5c7342dd664347b296bdb696f0",
+      "path": "images/starsmanager-test/illustrations/025df5c4-e992-4971-b835-897630df5925-62678569-9b2e-4648-aece-989a4d8f3ae4-ubermensch_wish_you_were_here.jpg",
+      "before": "0821aab5057cfe2c664e09721b5de0b9a096cd41",
       "after": null
     },
     {
-      "path": "images/starsmanager-test/illustrations/justice.jpg",
+      "path": "images/starsmanager-test/illustrations/ubermensch-wish-you-were-here.jpg",
       "before": null,
-      "after": "8c6a4af06d473e5c7342dd664347b296bdb696f0"
+      "after": "0821aab5057cfe2c664e09721b5de0b9a096cd41"
     },
     {
       "path": "content/starsmanager-media.json",
-      "before": null,
-      "after": "72d44b94807dc2d4b03e22181abf91430fe394c1"
+      "before": "72d44b94807dc2d4b03e22181abf91430fe394c1",
+      "after": "bfe67cec9ac0b286fcb4df435e1889a19c4bcd98"
     }
   ]
 }
