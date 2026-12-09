@@ -1,29 +1,29 @@
 {
-  "source": "images/starsmanager-test/illustrations/c6910f38-31fb-429b-bf33-4dac670b4842-28fd1c7b-c0f4-4e23-89b7-0d85ac2e967c-ubermensch_still_life.jpg",
-  "destination": "images/starsmanager-test/illustrations/ubermensch-still-life.jpg",
-  "sha": "509067351624d93ef820f9b528444a5f549840f1",
-  "beforeRevision": "96f11e6536aa42e467303653582ea12c639aa503",
-  "previous": "376de3b86a4a29c1beb7370f4f4f54a119699fb3",
+  "source": "images/starsmanager-test/illustrations/00e82eba-dca1-4347-897e-29e46cea3f99-necrodancer.jpeg",
+  "destination": "images/starsmanager-test/illustrations/necrodancer.jpeg",
+  "sha": "992ca85c312a1b7eecab928358738296ad723908",
+  "beforeRevision": "4deecba3859e074385eeb27782643372de457cf4",
+  "previous": "e89b68adb51eee7d7981e12fdc068983620b7159",
   "files": [
     {
       "path": "illustrations/index.html",
-      "before": "c162a64238d44d5998b303380955dfc8c3ef54a8",
-      "after": "b987c53d770165cdcfd318ea9ed234470dd0d6ee"
+      "before": "2ee204661cf4d2c87499d7c5a133442c1980f871",
+      "after": "2ae1fcfcf6b1c4e2de686198c0bca56681b5c4ee"
     },
     {
-      "path": "images/starsmanager-test/illustrations/c6910f38-31fb-429b-bf33-4dac670b4842-28fd1c7b-c0f4-4e23-89b7-0d85ac2e967c-ubermensch_still_life.jpg",
-      "before": "509067351624d93ef820f9b528444a5f549840f1",
+      "path": "images/starsmanager-test/illustrations/00e82eba-dca1-4347-897e-29e46cea3f99-necrodancer.jpeg",
+      "before": "992ca85c312a1b7eecab928358738296ad723908",
       "after": null
     },
     {
-      "path": "images/starsmanager-test/illustrations/ubermensch-still-life.jpg",
+      "path": "images/starsmanager-test/illustrations/necrodancer.jpeg",
       "before": null,
-      "after": "509067351624d93ef820f9b528444a5f549840f1"
+      "after": "992ca85c312a1b7eecab928358738296ad723908"
     },
     {
       "path": "content/starsmanager-media.json",
-      "before": "bfe67cec9ac0b286fcb4df435e1889a19c4bcd98",
-      "after": "a0b43413a591e458cfc30c15eba71b1ee09717f5"
+      "before": "a0b43413a591e458cfc30c15eba71b1ee09717f5",
+      "after": "f03bb4098339a384ed369be9b1ec07bd69348a55"
     }
   ]
 }
