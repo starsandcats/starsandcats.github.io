@@ -1,29 +1,29 @@
 {
-  "source": "images/starsmanager-test/illustrations/00e82eba-dca1-4347-897e-29e46cea3f99-necrodancer.jpeg",
-  "destination": "images/starsmanager-test/illustrations/necrodancer.jpeg",
-  "sha": "992ca85c312a1b7eecab928358738296ad723908",
-  "beforeRevision": "4deecba3859e074385eeb27782643372de457cf4",
-  "previous": "e89b68adb51eee7d7981e12fdc068983620b7159",
+  "source": "images/starsmanager-test/animations/ezgif.com-video-to-gif-converter.gif",
+  "destination": "images/starsmanager-test/animations/rawcryptid.gif",
+  "sha": "f0b92754ab4ece07353df602286268b30c13f834",
+  "beforeRevision": "2b42ce2650f826651eded44d5d72a2a9f34b5853",
+  "previous": "3211cf6be466d4d56fbe0d8627f6730506b97bfc",
   "files": [
     {
-      "path": "illustrations/index.html",
-      "before": "2ee204661cf4d2c87499d7c5a133442c1980f871",
-      "after": "2ae1fcfcf6b1c4e2de686198c0bca56681b5c4ee"
+      "path": "animations/index.html",
+      "before": "570ba0bd7bc17038918042b1c850e0cfec32ad75",
+      "after": "377e7f9244257e3a14f1f92e2d073b9b52026096"
     },
     {
-      "path": "images/starsmanager-test/illustrations/00e82eba-dca1-4347-897e-29e46cea3f99-necrodancer.jpeg",
-      "before": "992ca85c312a1b7eecab928358738296ad723908",
+      "path": "images/starsmanager-test/animations/ezgif.com-video-to-gif-converter.gif",
+      "before": "f0b92754ab4ece07353df602286268b30c13f834",
       "after": null
     },
     {
-      "path": "images/starsmanager-test/illustrations/necrodancer.jpeg",
+      "path": "images/starsmanager-test/animations/rawcryptid.gif",
       "before": null,
-      "after": "992ca85c312a1b7eecab928358738296ad723908"
+      "after": "f0b92754ab4ece07353df602286268b30c13f834"
     },
     {
       "path": "content/starsmanager-media.json",
-      "before": "a0b43413a591e458cfc30c15eba71b1ee09717f5",
-      "after": "f03bb4098339a384ed369be9b1ec07bd69348a55"
+      "before": "f03bb4098339a384ed369be9b1ec07bd69348a55",
+      "after": "b9c5136815d1c0619322a0ba1528f65a1ab669db"
     }
   ]
 }
