@@ -1,5 +1,29 @@
 {
-  "items": {},
+  "items": {
+    "b1d64ef10227cb39ccec4b661298d04904a11722006733028bf31fc65175077f": {
+      "kind": "media",
+      "route": [],
+      "index": 1,
+      "key": "images/animation/DBS_lifting_Animation_.GIF",
+      "before": "images/animation/DBS_gun_Animation_Final.gif",
+      "after": null,
+      "remaining": 0,
+      "item": {
+        "path": "images/animation/DBS_lifting_Animation_.GIF",
+        "name": "DBS_lifting_Animation_.GIF",
+        "alt": "DBS lifting animation"
+      },
+      "id": "b1d64ef10227cb39ccec4b661298d04904a11722006733028bf31fc65175077f",
+      "source": "animations/index.html",
+      "revision": "42f263a6a6d62b63280621b6b3607579a4ad3020",
+      "refs": [
+        "images/animation/DBS_lifting_Animation_.GIF"
+      ],
+      "blobs": {},
+      "file": "images/animation/DBS_lifting_Animation_.GIF",
+      "name": "DBS_lifting_Animation_.GIF"
+    }
+  },
   "dismissed": {
     "8ee97276f142b6dd4525ae29419b989ec1c56ce0f938b5b9539ecac703750cfe": {
       "restored": "d86fd45f006325714638c3b1f0a2ad6cf9aee6b104c5a1c30b9876e98670166f"
