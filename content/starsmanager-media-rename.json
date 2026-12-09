@@ -1,29 +1,29 @@
 {
-  "source": "images/starsmanager-test/illustrations/025df5c4-e992-4971-b835-897630df5925-62678569-9b2e-4648-aece-989a4d8f3ae4-ubermensch_wish_you_were_here.jpg",
-  "destination": "images/starsmanager-test/illustrations/ubermensch-wish-you-were-here.jpg",
-  "sha": "0821aab5057cfe2c664e09721b5de0b9a096cd41",
-  "beforeRevision": "0d1d9a315e11728808ea126fea08ba15118f18d1",
-  "previous": "ed099c91a331ff984653941078527689c20c0ef2",
+  "source": "images/starsmanager-test/illustrations/c6910f38-31fb-429b-bf33-4dac670b4842-28fd1c7b-c0f4-4e23-89b7-0d85ac2e967c-ubermensch_still_life.jpg",
+  "destination": "images/starsmanager-test/illustrations/ubermensch-still-life.jpg",
+  "sha": "509067351624d93ef820f9b528444a5f549840f1",
+  "beforeRevision": "96f11e6536aa42e467303653582ea12c639aa503",
+  "previous": "376de3b86a4a29c1beb7370f4f4f54a119699fb3",
   "files": [
     {
       "path": "illustrations/index.html",
-      "before": "f93fddb1f25fbb22abd0eaf78f2c938893d1d7e9",
-      "after": "c162a64238d44d5998b303380955dfc8c3ef54a8"
+      "before": "c162a64238d44d5998b303380955dfc8c3ef54a8",
+      "after": "b987c53d770165cdcfd318ea9ed234470dd0d6ee"
     },
     {
-      "path": "images/starsmanager-test/illustrations/025df5c4-e992-4971-b835-897630df5925-62678569-9b2e-4648-aece-989a4d8f3ae4-ubermensch_wish_you_were_here.jpg",
-      "before": "0821aab5057cfe2c664e09721b5de0b9a096cd41",
+      "path": "images/starsmanager-test/illustrations/c6910f38-31fb-429b-bf33-4dac670b4842-28fd1c7b-c0f4-4e23-89b7-0d85ac2e967c-ubermensch_still_life.jpg",
+      "before": "509067351624d93ef820f9b528444a5f549840f1",
       "after": null
     },
     {
-      "path": "images/starsmanager-test/illustrations/ubermensch-wish-you-were-here.jpg",
+      "path": "images/starsmanager-test/illustrations/ubermensch-still-life.jpg",
       "before": null,
-      "after": "0821aab5057cfe2c664e09721b5de0b9a096cd41"
+      "after": "509067351624d93ef820f9b528444a5f549840f1"
     },
     {
       "path": "content/starsmanager-media.json",
-      "before": "72d44b94807dc2d4b03e22181abf91430fe394c1",
-      "after": "bfe67cec9ac0b286fcb4df435e1889a19c4bcd98"
+      "before": "bfe67cec9ac0b286fcb4df435e1889a19c4bcd98",
+      "after": "a0b43413a591e458cfc30c15eba71b1ee09717f5"
     }
   ]
 }
