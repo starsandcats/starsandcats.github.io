@@ -29,9 +29,5 @@
       "updatedAt": "2026-12-01T19:52:05.260Z"
     }
   ],
-  "deletedProjects": [
-    {
-      "slug": "fishtank-2"
-    }
-  ]
+  "deletedProjects": []
 }

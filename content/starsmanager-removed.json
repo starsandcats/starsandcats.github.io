@@ -1,89 +1,14 @@
 {
-  "items": {
-    "411a146651978294730eb850f51b3a4a7896c2bd922c9b1cc8b617116e2ef40b": {
-      "kind": "pages",
-      "type": "project",
-      "page": "client-projects/clients/fishtank-2/index.html",
-      "name": "FISHTANK II",
-      "index": 1,
-      "key": "fishtank-2",
-      "item": {
-        "id": "fishtank-2",
-        "name": "FISHTANK II",
-        "slug": "fishtank-2",
-        "path": "client-projects/clients/fishtank-2/index.html",
-        "mediaFolder": "images/clients/fishtank-2/",
-        "contentPath": "content/projects/fishtank-2.json",
-        "accentColor": "#c76b28",
-        "layout": "modular",
-        "management": "managed",
-        "visible": true,
-        "order": 1,
-        "status": "draft",
-        "createdAt": "2026-12-01T19:29:14.126Z",
-        "updatedAt": "2026-12-02T21:05:33.150Z",
-        "cover": {
-          "path": "images/clients/fishtank/jetphoto.jpg",
-          "alt": "jetphoto",
-          "responsive": {
-            "desktop": {
-              "inherit": false,
-              "fit": "cover",
-              "aspectRatio": "4:3",
-              "zoom": 3,
-              "positionX": 45,
-              "positionY": 44
-            },
-            "tablet": {
-              "inherit": true,
-              "fit": "cover",
-              "aspectRatio": "4:3",
-              "zoom": 1,
-              "positionX": 50,
-              "positionY": 50
-            },
-            "mobile": {
-              "inherit": true,
-              "fit": "cover",
-              "aspectRatio": "4:3",
-              "zoom": 1,
-              "positionX": 50,
-              "positionY": 50
-            }
-          }
-        },
-        "archived": false,
-        "restoredAt": "2026-12-02T19:25:43.604Z"
-      },
-      "archive": false,
-      "id": "411a146651978294730eb850f51b3a4a7896c2bd922c9b1cc8b617116e2ef40b",
-      "source": "content/projects.json",
-      "revision": "d472c722e6d3067a3f1060f571a79e78a0e11913",
-      "refs": [],
-      "blobs": {},
-      "file": "client-projects/clients/fishtank-2/index.html",
-      "projectFiles": [
-        {
-          "path": "client-projects/clients/fishtank-2/index.html",
-          "sha": "08c36de55fa66ab5857b175218df823decf45512"
-        },
-        {
-          "path": "content/project-layouts/fishtank-2.json",
-          "sha": "a3fddc8b4afcc9bbda0108f4e8599f0f304ddaf5"
-        },
-        {
-          "path": "images/clients/fishtank-2/covers/118b2b09-ee74-44a8-96d0-2f79bb356b79-testlol.jpg",
-          "sha": "8c6a4af06d473e5c7342dd664347b296bdb696f0"
-        }
-      ]
-    }
-  },
+  "items": {},
   "dismissed": {
     "8ee97276f142b6dd4525ae29419b989ec1c56ce0f938b5b9539ecac703750cfe": {
       "restored": "d86fd45f006325714638c3b1f0a2ad6cf9aee6b104c5a1c30b9876e98670166f"
-    }
+    },
+    "411a146651978294730eb850f51b3a4a7896c2bd922c9b1cc8b617116e2ef40b": true
   },
-  "purges": {},
+  "purges": {
+    "images/clients/fishtank-2/covers/118b2b09-ee74-44a8-96d0-2f79bb356b79-testlol.jpg": "8c6a4af06d473e5c7342dd664347b296bdb696f0"
+  },
   "scanned": true,
   "historyCursor": "103007ccab0d788c1319a9bbfecf95a1d96becc3",
   "historyComplete": false
