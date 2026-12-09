@@ -1,0 +1,29 @@
+{
+  "source": "images/starsmanager-test/illustrations/4f2da007-7411-47f6-be4c-7f63d6b7fda3-026d672a-14af-4deb-b566-66ee967db698-testlol.jpg",
+  "destination": "images/starsmanager-test/illustrations/justice.jpg",
+  "sha": "8c6a4af06d473e5c7342dd664347b296bdb696f0",
+  "beforeRevision": "2a4175defe2f815687561112ff61c8a42b80fbec",
+  "previous": null,
+  "files": [
+    {
+      "path": "illustrations/index.html",
+      "before": "76e78afef808e5582b718508d52aeced71311842",
+      "after": "f93fddb1f25fbb22abd0eaf78f2c938893d1d7e9"
+    },
+    {
+      "path": "images/starsmanager-test/illustrations/4f2da007-7411-47f6-be4c-7f63d6b7fda3-026d672a-14af-4deb-b566-66ee967db698-testlol.jpg",
+      "before": "8c6a4af06d473e5c7342dd664347b296bdb696f0",
+      "after": null
+    },
+    {
+      "path": "images/starsmanager-test/illustrations/justice.jpg",
+      "before": null,
+      "after": "8c6a4af06d473e5c7342dd664347b296bdb696f0"
+    },
+    {
+      "path": "content/starsmanager-media.json",
+      "before": null,
+      "after": "72d44b94807dc2d4b03e22181abf91430fe394c1"
+    }
+  ]
+}
