@@ -179,7 +179,12 @@
           "id": "wallpaper-4",
           "assetId": "ripped",
           "visible": true,
-          "settings": {},
+          "settings": {
+            "positionY": 0,
+            "positionX": 39,
+            "fit": "cover",
+            "zoom": 1
+          },
           "responsive": {}
         }
       ]
