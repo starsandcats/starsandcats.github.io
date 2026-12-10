@@ -502,6 +502,14 @@ footer {
 @media (max-width: 800px) {
   .hero-detail { display: block; top: auto; bottom: 76px; right: 5%; font-size: 13px; }
 }
+.featured-row { display:flex; gap:12px; overflow-x:auto; padding:4px 0 18px; scroll-snap-type:x proximity; }
+.featured-row .featured-card { flex:0 0 calc((100% - 48px)/5); min-width:150px; scroll-snap-align:start; overflow:hidden; display:block; }
+.featured-card img { display:block; width:100%; aspect-ratio:1; object-fit:cover; transition:transform .25s; }
+#featured-animation .featured-card img { aspect-ratio:16/9; object-fit:contain; }
+.featured-card:hover img { transform:scale(1.04); }
+@media(max-width:1024px){ .featured-row .featured-card { flex-basis:calc((100% - 24px)/3); } }
+@media(max-width:600px){ .featured-row .featured-card { flex-basis:70%; } }
+@media(prefers-reduced-motion:reduce){ .featured-card img { transition:none; } }
 </style>
 </head>
 
@@ -650,14 +658,28 @@ footer {
 
   <section id="featured-illustration" class="featured-section">
     <h2>Illustration</h2>
+    <div class="featured-row" aria-label="Featured illustration">
+      <a class="featured-card" href="/illustrations/"><img src="/images/illustration/butchers.jpg" alt="Butchers" loading="lazy" decoding="async"></a>
+      <a class="featured-card" href="/illustrations/"><img src="/images/illustration/paulo.jpg" alt="Paulo" loading="lazy" decoding="async"></a>
+      <a class="featured-card" href="/illustrations/"><img src="/images/illustration/petersteele.jpg" alt="Peter Steele" loading="lazy" decoding="async"></a>
+      <a class="featured-card" href="/illustrations/"><img src="/images/illustration/ripped.jpg" alt="Ripped" loading="lazy" decoding="async"></a>
+    </div>
     <a href="/illustrations/">View all illustrations ↗</a>
   </section>
   <section id="featured-animation" class="featured-section">
     <h2>Animation</h2>
+    <div class="featured-row" aria-label="Featured animation">
+      <a class="featured-card" href="/animations/"><img src="/images/animation/DBS_gun_Animation_Final.gif" alt="DBS animation" loading="lazy" decoding="async"></a>
+      <a class="featured-card" href="/animations/"><img src="/images/starsmanager-test/animations/rawcryptid.gif" alt="Raw Cryptid" loading="lazy" decoding="async"></a>
+    </div>
     <a href="/animations/">View all animations ↗</a>
   </section>
   <section id="featured-client-work" class="featured-section">
     <h2>Client Work</h2>
+    <div class="featured-row" aria-label="Featured client-work">
+      <a class="featured-card" href="/client-projects/clients/fishtank/"><img src="/images/clients/fishtank/fishtankthumbnail.jpg" alt="Fishtank" loading="lazy" decoding="async"></a>
+      <a class="featured-card" href="/client-projects/clients/dbs/"><img src="/images/clients/dbs/dbsthumbnail.jpg" alt="DBS" loading="lazy" decoding="async"></a>
+    </div>
     <a href="/client-projects/">View all client work ↗</a>
   </section>
 
