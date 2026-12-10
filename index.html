@@ -492,6 +492,16 @@ footer {
 
 }
 
+/* Homepage featured navigation */
+.hero-detail { font-size: clamp(13px, 1.35vw, 22px); font-weight: 700; }
+.hero-detail a { display: block; padding: 5px 0; }
+.hero-detail a:hover, .hero-detail a:focus-visible { color: #ffdc00; }
+.featured-section { padding: 48px 4%; border-top: 1px solid #333; scroll-margin-top: 16px; }
+.featured-section h2 { text-transform: uppercase; font-size: clamp(22px, 3vw, 40px); margin: 0 0 18px; }
+.featured-section a { font-size: 13px; text-decoration: underline; }
+@media (max-width: 800px) {
+  .hero-detail { display: block; top: auto; bottom: 76px; right: 5%; font-size: 13px; }
+}
 </style>
 </head>
 
@@ -563,11 +573,10 @@ footer {
 
   </div>
 
-  <div class="hero-detail">
-    Illustration<br>
-    Animation<br>
-    Visual Art<br>
-    ★
+  <div class="hero-detail" role="navigation" aria-label="Featured work">
+    <a href="#featured-illustration">Illustration ↓</a>
+    <a href="#featured-animation">Animation ↓</a>
+    <a href="#featured-client-work">Client Work ↓</a>
   </div>
 
   <a href="#work" class="scroll-down">
@@ -637,6 +646,19 @@ footer {
 
     </div>
 
+  </section>
+
+  <section id="featured-illustration" class="featured-section">
+    <h2>Illustration</h2>
+    <a href="/illustrations/">View all illustrations ↗</a>
+  </section>
+  <section id="featured-animation" class="featured-section">
+    <h2>Animation</h2>
+    <a href="/animations/">View all animations ↗</a>
+  </section>
+  <section id="featured-client-work" class="featured-section">
+    <h2>Client Work</h2>
+    <a href="/client-projects/">View all client work ↗</a>
   </section>
 
   <!-- ABOUT AND CONTACT -->
