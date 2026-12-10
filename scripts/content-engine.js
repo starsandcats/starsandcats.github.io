@@ -546,6 +546,43 @@
     });
   }
 
+  function renderFeaturedGalleries() {
+    const destinations = {
+      "featured-illustration": "/illustrations/",
+      "featured-animation": "/animations/",
+      "featured-client-work": "/client-projects/"
+    };
+    for (const [id, destination] of Object.entries(destinations)) {
+      const section = content.sections.find(entry => entry.id === id);
+      const container = document.getElementById(id);
+      const row = container?.querySelector(".featured-row");
+      if (!section || !row) continue;
+      container.hidden = section.visible === false;
+      const nav = document.querySelector('.hero-detail a[href="#' + id + '"]');
+      if (nav) nav.hidden = container.hidden;
+      const settings = section.settings || {};
+      const gap = number(settings.gap, 12, 0, 80);
+      row.style.gap = gap + "px";
+      const device = getDevice(section);
+      const columns = Math.round(number(device === "mobile" ? settings.mobileColumns : device === "tablet" ? settings.tabletColumns : settings.columns, device === "mobile" ? 1 : device === "tablet" ? 3 : 5, 1, 6));
+      row.replaceChildren();
+      for (const item of getSectionItems(section, device)) {
+        const asset = item.asset;
+        const card = document.createElement(asset.type === "video" ? "div" : "a");
+        card.className = "featured-card";
+        card.style.flexBasis = "calc((100% - " + (gap * (columns - 1)) + "px) / " + columns + ")";
+        if (card.tagName === "A") {
+          card.href = id === "featured-client-work" && asset.path.startsWith("images/clients/fishtank/") ? "/client-projects/clients/fishtank/" : id === "featured-client-work" && asset.path.startsWith("images/clients/dbs/") ? "/client-projects/clients/dbs/" : destination;
+        }
+        const media = createMedia(asset);
+        media.style.width = "100%";
+        if (asset.type === "video") media.style.aspectRatio = "16 / 9";
+        card.append(media);
+        row.append(card);
+      }
+    }
+  }
+
   /* FULL-SCREEN ARTWORK VIEWER */
 
   function openLightbox(media, trigger) {
@@ -838,6 +875,13 @@
       }
 
       renderSelectedWork(selectedWork);
+      renderFeaturedGalleries();
+      let featuredWidth = window.innerWidth;
+      window.addEventListener('resize', () => {
+        if (window.innerWidth === featuredWidth) return;
+        featuredWidth = window.innerWidth;
+        renderFeaturedGalleries();
+      });
 
       initializeResponsiveUpdates();
 
