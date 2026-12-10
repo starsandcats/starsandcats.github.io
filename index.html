@@ -510,6 +510,19 @@ footer {
 @media(max-width:1024px){ .featured-row .featured-card { flex-basis:calc((100% - 24px)/3); } }
 @media(max-width:600px){ .featured-row .featured-card { flex-basis:70%; } }
 @media(prefers-reduced-motion:reduce){ .featured-card img { transition:none; } }
+.instagram-ticker { position:absolute; z-index:3; top:53%; left:0; width:100%; transform:translateY(-50%); }
+.ticker-window { overflow:hidden; }
+.ticker-track { display:flex; width:max-content; animation:instagram-scroll 36s linear infinite; }
+.ticker-group { display:flex; gap:10px; padding-right:10px; }
+.ticker-group a { display:block; width:clamp(100px,15vw,210px); aspect-ratio:1; overflow:hidden; }
+.ticker-group img { display:block; width:100%; height:100%; object-fit:cover; transition:transform .25s; }
+.ticker-group a:hover img { transform:scale(1.06); }
+.ticker-window:hover .ticker-track,.ticker-window:focus-within .ticker-track,.instagram-ticker.paused .ticker-track { animation-play-state:paused; }
+.ticker-caption { display:flex; justify-content:center; align-items:center; gap:12px; font-size:11px; padding:8px; text-shadow:0 1px 4px black; }
+.ticker-caption button { color:white; background:#0009; border:1px solid #aaa; padding:4px 8px; cursor:pointer; }
+@keyframes instagram-scroll { from { transform:translateX(-50%); } to { transform:translateX(0); } }
+@media(max-width:800px){ .instagram-ticker { top:57%; } }
+@media(prefers-reduced-motion:reduce){ .ticker-track { animation:none; } .ticker-window { overflow-x:auto; } .ticker-group[inert] { display:none; } .ticker-group img { transition:none; } }
 </style>
 </head>
 
@@ -587,6 +600,10 @@ footer {
     <a href="#featured-client-work">Client Work ↓</a>
   </div>
 
+  <div class="instagram-ticker" aria-label="Instagram feed preview">
+    <div class="ticker-window"><div class="ticker-track"><div class="ticker-group"><a href="https://www.instagram.com/starsandtigers/" target="_blank" rel="noopener noreferrer"><img src="/images/illustration/butchers.jpg" alt="butchers artwork"></a><a href="https://www.instagram.com/starsandtigers/" target="_blank" rel="noopener noreferrer"><img src="/images/illustration/paulo.jpg" alt="paulo artwork"></a><a href="https://www.instagram.com/starsandtigers/" target="_blank" rel="noopener noreferrer"><img src="/images/illustration/dbs.jpg" alt="dbs artwork"></a><a href="https://www.instagram.com/starsandtigers/" target="_blank" rel="noopener noreferrer"><img src="/images/illustration/ripped.jpg" alt="ripped artwork"></a><a href="https://www.instagram.com/starsandtigers/" target="_blank" rel="noopener noreferrer"><img src="/images/illustration/petersteele.jpg" alt="petersteele artwork"></a></div><div class="ticker-group" aria-hidden="true" inert><a href="https://www.instagram.com/starsandtigers/" target="_blank" rel="noopener noreferrer"><img src="/images/illustration/butchers.jpg" alt="butchers artwork"></a><a href="https://www.instagram.com/starsandtigers/" target="_blank" rel="noopener noreferrer"><img src="/images/illustration/paulo.jpg" alt="paulo artwork"></a><a href="https://www.instagram.com/starsandtigers/" target="_blank" rel="noopener noreferrer"><img src="/images/illustration/dbs.jpg" alt="dbs artwork"></a><a href="https://www.instagram.com/starsandtigers/" target="_blank" rel="noopener noreferrer"><img src="/images/illustration/ripped.jpg" alt="ripped artwork"></a><a href="https://www.instagram.com/starsandtigers/" target="_blank" rel="noopener noreferrer"><img src="/images/illustration/petersteele.jpg" alt="petersteele artwork"></a></div></div></div>
+    <div class="ticker-caption"><a href="https://www.instagram.com/starsandtigers/" target="_blank" rel="noopener noreferrer">@starsandtigers · Preview</a><button type="button" id="pauseTicker" aria-pressed="false">Pause feed</button></div>
+  </div>
   <a href="#work" class="scroll-down">
     SCROLL TO EXPLORE ↓
   </a>
@@ -776,5 +793,16 @@ footer {
 
 <script src="scripts/content-engine.js"></script>
 
+<script>
+(() => {
+ const button=document.getElementById("pauseTicker");
+ const ticker=button.closest(".instagram-ticker");
+ button.addEventListener("click",()=>{
+   const paused=ticker.classList.toggle("paused");
+   button.setAttribute("aria-pressed",String(paused));
+   button.textContent=paused?"Play feed":"Pause feed";
+ });
+})();
+</script>
 </body>
 </html>
