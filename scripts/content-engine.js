@@ -546,6 +546,49 @@
     });
   }
 
+  function renderInstagramTicker() {
+    const section = content.sections.find(entry => entry.id === "instagram-feed");
+    const ticker = document.querySelector(".instagram-ticker");
+    const track = ticker?.querySelector(".ticker-track");
+    if (!section || !track) return;
+    const settings = section.settings || {};
+    const items = getSectionItems(section, getDevice(section));
+    ticker.hidden = section.visible === false || !items.length;
+    if (ticker.hidden) return;
+    const size = number(settings.tickerSize,180,60,320);
+    const gap = number(settings.tickerGap,10,0,80);
+    ticker.style.top = number(window.innerWidth <= 800 ? settings.tickerMobileTop : settings.tickerTop,window.innerWidth <= 800 ? 57 : 53,10,90) + "%";
+    track.style.animationDuration = number(settings.tickerDuration,36,5,120) + "s";
+    track.style.animationDirection = settings.tickerDirection === "left" ? "reverse" : "normal";
+    track.style.animationName = settings.tickerAutoplay === false ? "none" : "";
+    ticker.querySelector(".ticker-window").style.overflowX = settings.tickerAutoplay === false ? "auto" : "";
+    const group = document.createElement("div");
+    group.className = "ticker-group";
+    group.style.gap = gap + "px";
+    group.style.paddingRight = gap + "px";
+    const repeats = Math.max(1,Math.ceil(window.innerWidth / (items.length * (size + gap))));
+    for (let i=0;i<repeats;i++) for (const item of items) {
+      const card = document.createElement("a");
+      card.href = "https://www.instagram.com/starsandtigers/";
+      card.target = "_blank";
+      card.rel = "noopener noreferrer";
+      card.style.width = size + "px";
+      const media = createMedia(item.asset);
+      if (media.tagName === "VIDEO") {
+        media.controls = false;
+        media.muted = true;
+        media.preload = "metadata";
+        media.style.cssText = "width:100%;height:100%;object-fit:cover";
+      }
+      card.append(media);
+      group.append(card);
+    }
+    const duplicate = group.cloneNode(true);
+    duplicate.setAttribute("aria-hidden","true");
+    duplicate.inert = true;
+    track.replaceChildren(group,duplicate);
+  }
+
   function renderFeaturedGalleries() {
     const destinations = {
       "featured-illustration": "/illustrations/",
@@ -876,11 +919,13 @@
 
       renderSelectedWork(selectedWork);
       renderFeaturedGalleries();
+      renderInstagramTicker();
       let featuredWidth = window.innerWidth;
       window.addEventListener('resize', () => {
         if (window.innerWidth === featuredWidth) return;
         featuredWidth = window.innerWidth;
         renderFeaturedGalleries();
+        renderInstagramTicker();
       });
 
       initializeResponsiveUpdates();
