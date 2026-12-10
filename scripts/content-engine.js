@@ -555,10 +555,12 @@
     const items = getSectionItems(section, getDevice(section));
     ticker.hidden = section.visible === false || !items.length;
     if (ticker.hidden) return;
-    const size = number(settings.tickerSize,180,60,320);
-    const gap = number(settings.tickerGap,10,0,80);
-    ticker.style.top = number(window.innerWidth <= 800 ? settings.tickerMobileTop : settings.tickerTop,window.innerWidth <= 800 ? 57 : 53,10,90) + "%";
-    track.style.animationDuration = number(settings.tickerDuration,36,5,120) + "s";
+    const device = getDevice(section);
+    const prefix = device === "mobile" ? "tickerMobile" : device === "tablet" ? "tickerTablet" : "ticker";
+    const size = number(settings[prefix+"Size"] ?? settings.tickerSize,180,60,320);
+    const gap = number(settings[prefix+"Gap"] ?? settings.tickerGap,10,0,80);
+    ticker.style.top = number(settings[prefix+"Top"] ?? settings.tickerTop,device === "mobile" ? 57 : 53,10,90) + "%";
+    track.style.animationDuration = number(settings[prefix+"Duration"] ?? settings.tickerDuration,36,5,120) + "s";
     track.style.animationDirection = settings.tickerDirection === "left" ? "reverse" : "normal";
     track.style.animationName = settings.tickerAutoplay === false ? "none" : "";
     ticker.querySelector(".ticker-window").style.overflowX = settings.tickerAutoplay === false ? "auto" : "";
