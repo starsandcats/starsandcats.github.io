@@ -11,25 +11,43 @@
     "illustrations/index.html": {
       "test": "2ae1fcfcf6b1c4e2de686198c0bca56681b5c4ee",
       "live": "90c746b3b8d955616cdf10074e048d6b6e7f81ce"
+    },
+    "animations/index.html": {
+      "test": "377e7f9244257e3a14f1f92e2d073b9b52026096",
+      "live": "308ed533d3d98e3f6cbd4f90f237390acfdb0a6d"
+    },
+    "content/homepage.json": {
+      "test": "8723421e1665984da61dd0dfd70d06273afc0be7",
+      "live": "5147326762c7e4dc904840e27d9843ef1306b2c5"
     }
   },
-  "testRevision": "5f3364ce91d250e499d57bfb1525a28f49bf2d8a",
-  "previous": "8d80ad2c2964ae2f7a1dfe8cdaf3594226f6c79b",
+  "testRevision": "7a741203ba5fec7b0c6708c968953048ed01f7ba",
+  "previous": "917b2da249c601758c4df605d81b66ff7a4d3fa7",
   "changes": [
     {
-      "path": "illustrations/index.html",
-      "before": "ac57ff4c4f984d0aef06605f4cb8fa0dddb33b9e",
-      "after": "90c746b3b8d955616cdf10074e048d6b6e7f81ce"
+      "path": "animations/index.html",
+      "before": "a82cd604ecf29baef79a048cbd8702a3c0634869",
+      "after": "308ed533d3d98e3f6cbd4f90f237390acfdb0a6d"
     },
     {
-      "path": "images/clients/fishtank-2/covers/118b2b09-ee74-44a8-96d0-2f79bb356b79-testlol.jpg",
-      "before": "8c6a4af06d473e5c7342dd664347b296bdb696f0",
-      "after": null
+      "path": "content/homepage.json",
+      "before": "ee309cd537786d9334cd98df758a6943be074e8c",
+      "after": "5147326762c7e4dc904840e27d9843ef1306b2c5"
     },
     {
-      "path": "images/illustration/necrodancer.jpeg",
+      "path": "content/website-release.json",
       "before": null,
-      "after": "992ca85c312a1b7eecab928358738296ad723908"
+      "after": "0b2566073efebe2cf4db0836284236455080d518"
+    },
+    {
+      "path": "images/animation/rawcryptid.gif",
+      "before": null,
+      "after": "f0b92754ab4ece07353df602286268b30c13f834"
+    },
+    {
+      "path": "index.html",
+      "before": "99a0ce09af745e214425811f8a7de04c9505399d",
+      "after": "4e7d8ee21a1e03b1cde75e7af5bd0abdcc833e54"
     }
   ]
 }

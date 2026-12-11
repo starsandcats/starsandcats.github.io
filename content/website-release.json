@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "managed": {
+    "index.html": "4e7d8ee21a1e03b1cde75e7af5bd0abdcc833e54"
+  },
+  "changes": [
+    {
+      "path": "index.html",
+      "before": "99a0ce09af745e214425811f8a7de04c9505399d",
+      "after": "4e7d8ee21a1e03b1cde75e7af5bd0abdcc833e54"
+    }
+  ],
+  "previous": null
+}
