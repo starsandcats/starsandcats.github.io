@@ -587,8 +587,9 @@
       const card=document.createElement("a");
       card.href=item.permalink;card.target="_blank";card.rel="noopener noreferrer";
       card.style.width=size+"px";
-      const img=document.createElement("img");
-      img.src=item.image;img.alt=item.media_type==="VIDEO"?"Instagram video":"Instagram post";
+      const img=document.createElement(item.video?"video":"img");
+      if(item.video){img.muted=true;img.defaultMuted=true;img.setAttribute("muted","");img.autoplay=true;img.loop=true;img.playsInline=true;img.poster=item.image;img.src=item.video;img.style.cssText="display:block;width:100%;height:100%;aspect-ratio:1;object-fit:cover;pointer-events:none";img.addEventListener("error",()=>{const fallback=document.createElement("img");fallback.src=item.image;fallback.alt="Instagram video";img.replaceWith(fallback);},{once:true});}else img.src=item.image;
+      img.alt=item.media_type==="VIDEO"?"Instagram video":"Instagram post";
       card.append(img);group.append(card);
     }
     track.replaceChildren(group);
