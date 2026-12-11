@@ -366,7 +366,8 @@
         "tickerMobileGap": 10,
         "tickerMobileDuration": 36,
         "tickerMobileTop": 57,
-        "tickerTop": 78
+        "tickerTop": 78,
+        "tickerSize": 120
       },
       "items": [
         {
