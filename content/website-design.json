@@ -157,6 +157,121 @@
       "chrome": {
         "appearance": {},
         "sizes": {}
+      },
+      "layouts": {
+        "tablet": {
+          "modules": [
+            {
+              "type": "carousel",
+              "name": "Homepage slideshow",
+              "text": "",
+              "media": [
+                "images/illustration/butchers.jpg",
+                "images/illustration/paulo.jpg",
+                "images/illustration/dbs.jpg",
+                "images/illustration/ripped.jpg"
+              ],
+              "align": "center",
+              "desktop": 3,
+              "tablet": 2,
+              "mobile": 1,
+              "space": 20,
+              "interactionId": "homepage-slide-0",
+              "interactions": {
+                "desktop": {
+                  "carousel": {
+                    "autoplay": true,
+                    "loop": true,
+                    "arrows": true,
+                    "indicators": true,
+                    "interval": 9000
+                  }
+                },
+                "tablet": {
+                  "carousel": {
+                    "autoplay": true,
+                    "loop": true,
+                    "arrows": true,
+                    "indicators": true,
+                    "interval": 9000
+                  }
+                },
+                "mobile": {
+                  "carousel": {
+                    "autoplay": true,
+                    "loop": true,
+                    "arrows": true,
+                    "indicators": true,
+                    "interval": 9000
+                  }
+                }
+              }
+            },
+            {
+              "type": "gallery",
+              "name": "Gallery artwork",
+              "text": "",
+              "media": [
+                "images/illustration/butchers.jpg",
+                "images/illustration/paulo.jpg",
+                "images/illustration/petersteele.jpg",
+                "images/illustration/ripped.jpg"
+              ],
+              "align": "center",
+              "desktop": 5,
+              "tablet": 3,
+              "mobile": 1,
+              "space": 20
+            },
+            {
+              "type": "gallery",
+              "name": "Gallery artwork",
+              "text": "",
+              "media": [
+                "images/animation/DBS_gun_Animation_Final.gif",
+                "images/starsmanager-test/animations/rawcryptid.gif"
+              ],
+              "align": "center",
+              "desktop": 5,
+              "tablet": 3,
+              "mobile": 1,
+              "space": 20
+            },
+            {
+              "type": "gallery",
+              "name": "Gallery artwork",
+              "text": "",
+              "media": [
+                "images/clients/fishtank/fishtankthumbnail.jpg",
+                "images/clients/dbs/dbsthumbnail.jpg"
+              ],
+              "align": "center",
+              "desktop": 5,
+              "tablet": 3,
+              "mobile": 1,
+              "space": 20
+            },
+            {
+              "type": "gallery",
+              "name": "Gallery artwork",
+              "text": "",
+              "media": [
+                "images/illustration/butchers.jpg",
+                "images/illustration/paulo.jpg",
+                "images/illustration/dbs.jpg",
+                "images/illustration/ripped.jpg",
+                "images/illustration/petersteele.jpg"
+              ],
+              "align": "center",
+              "desktop": 5,
+              "tablet": 3,
+              "mobile": 1,
+              "space": 20
+            }
+          ],
+          "appearance": {},
+          "savedAt": "2026-12-11T20:09:45.357Z"
+        }
       }
     }
   },
