@@ -546,50 +546,55 @@
     });
   }
 
-  function renderInstagramTicker() {
-    const section = content.sections.find(entry => entry.id === "instagram-feed");
-    const ticker = document.querySelector(".instagram-ticker");
-    const track = ticker?.querySelector(".ticker-track");
-    if (!section || !track) return;
-    const settings = section.settings || {};
-    const items = getSectionItems(section, getDevice(section));
-    ticker.hidden = section.visible === false || !items.length;
-    if (ticker.hidden) return;
-    const device = getDevice(section);
-    const prefix = device === "mobile" ? "tickerMobile" : device === "tablet" ? "tickerTablet" : "ticker";
-    const size = number(settings[prefix+"Size"] ?? settings.tickerSize,180,60,320);
-    const gap = number(settings[prefix+"Gap"] ?? settings.tickerGap,10,0,80);
-    ticker.style.top = number(settings[prefix+"Top"] ?? settings.tickerTop,device === "mobile" ? 57 : 53,10,90) + "%";
-    track.style.animationDuration = number(settings[prefix+"Duration"] ?? settings.tickerDuration,36,5,120) + "s";
-    track.style.animationDirection = settings.tickerDirection === "left" ? "reverse" : "normal";
-    track.style.animationName = settings.tickerAutoplay === false ? "none" : "";
-    ticker.querySelector(".ticker-window").style.overflowX = settings.tickerAutoplay === false ? "auto" : "";
-    const group = document.createElement("div");
-    group.className = "ticker-group";
-    group.style.gap = gap + "px";
-    group.style.paddingRight = gap + "px";
-    const repeats = Math.max(1,Math.ceil(window.innerWidth / (items.length * (size + gap))));
-    for (let i=0;i<repeats;i++) for (const item of items) {
-      const card = document.createElement("a");
-      card.href = "https://www.instagram.com/starsandtigers/";
-      card.target = "_blank";
-      card.rel = "noopener noreferrer";
-      card.style.width = size + "px";
-      const media = createMedia(item.asset);
-      if (media.tagName === "VIDEO") {
-        media.controls = false;
-        media.muted = true;
-        media.preload = "metadata";
-        media.style.cssText = "width:100%;height:100%;object-fit:cover";
-      }
-      card.append(media);
-      group.append(card);
-    }
-    const duplicate = group.cloneNode(true);
-    duplicate.setAttribute("aria-hidden","true");
-    duplicate.inert = true;
-    track.replaceChildren(group,duplicate);
+  let instagramFeed = null, instagramLoading = false;
+  async function refreshInstagramFeed() {
+    if (instagramLoading) return;
+    instagramLoading=true;
+    try {
+      const response=await fetch("https://starsmanager-backend.onrender.com/api/instagram/feed?mode=test",{credentials:"omit",cache:"no-store"});
+      const result=await response.json();
+      if(!response.ok || !result.success || !Array.isArray(result.media)) throw Error("Feed unavailable");
+      instagramFeed=result.media;
+      renderInstagramTicker();
+    } catch { if(!instagramFeed) {instagramFeed=[];renderInstagramTicker();} }
+    finally {instagramLoading=false;}
   }
+  function renderInstagramTicker() {
+    const section=content.sections.find(entry=>entry.id==="instagram-feed");
+    const ticker=document.querySelector(".instagram-ticker");
+    const track=ticker?.querySelector(".ticker-track");
+    if(!section || !track)return;
+    const settings=section.settings || {};
+    const ids=settings.instagramPostIds || [];
+    const items=ids.map(id=>instagramFeed?.find(p=>p.id===id)).filter(Boolean);
+    ticker.hidden=section.visible===false || !items.length;
+    if(ticker.hidden)return;
+    const device=getDevice(section);
+    const prefix=device==="mobile"?"tickerMobile":device==="tablet"?"tickerTablet":"ticker";
+    const size=number(settings[prefix+"Size"]??settings.tickerSize,180,60,320);
+    const gap=number(settings[prefix+"Gap"]??settings.tickerGap,10,0,80);
+    ticker.style.top=number(settings[prefix+"Top"]??settings.tickerTop,device==="mobile"?57:53,10,90)+"%";
+    track.style.animationDuration=number(settings[prefix+"Duration"]??settings.tickerDuration,36,5,120)+"s";
+    track.style.animationDirection=settings.tickerDirection==="left"?"reverse":"normal";
+    const scrolling=settings.tickerAutoplay!==false && !reducedMotion.matches;
+    track.style.animationName=scrolling?"":"none";
+    ticker.querySelector(".ticker-window").style.overflowX=scrolling?"":"auto";
+    const group=document.createElement("div");
+    group.className="ticker-group";
+    group.style.gap=gap+"px";group.style.paddingRight=gap+"px";
+    const repeats=scrolling?Math.max(1,Math.ceil(window.innerWidth/(items.length*(size+gap)))):1;
+    for(let i=0;i<repeats;i++)for(const item of items){
+      const card=document.createElement("a");
+      card.href=item.permalink;card.target="_blank";card.rel="noopener noreferrer";
+      card.style.width=size+"px";
+      const img=document.createElement("img");
+      img.src=item.image;img.alt=item.media_type==="VIDEO"?"Instagram video":"Instagram post";
+      card.append(img);group.append(card);
+    }
+    track.replaceChildren(group);
+    if(scrolling){const duplicate=group.cloneNode(true);duplicate.setAttribute("aria-hidden","true");duplicate.querySelectorAll("a").forEach(a=>a.tabIndex=-1);track.append(duplicate);}
+  }
+  setInterval(()=>{if(content)void refreshInstagramFeed();},120000);
 
   function renderFeaturedGalleries() {
     const destinations = {
@@ -922,6 +927,7 @@
       renderSelectedWork(selectedWork);
       renderFeaturedGalleries();
       renderInstagramTicker();
+      void refreshInstagramFeed();
       let featuredWidth = window.innerWidth;
       window.addEventListener('resize', () => {
         if (window.innerWidth === featuredWidth) return;
