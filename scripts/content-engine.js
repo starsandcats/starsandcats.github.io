@@ -559,6 +559,14 @@
     } catch { if(!instagramFeed) {instagramFeed=[];renderInstagramTicker();} }
     finally {instagramLoading=false;}
   }
+  function bindTickerClip(video,clip={}) {
+    const bounds=()=>{const d=Number.isFinite(video.duration)?video.duration:86400;const start=Math.min(Math.max(0,Number(clip.start)||0),Math.max(0,d-.1));return [start,Math.min(d,Math.max(start+.1,clip.end==null?d:Number(clip.end)))];};
+    video.loop=false;
+    video.addEventListener("loadedmetadata",()=>{video.currentTime=bounds()[0];});
+    video.addEventListener("timeupdate",()=>{const [a,b]=bounds();if(video.currentTime>=b||video.currentTime<a-.1)video.currentTime=a;});
+    video.addEventListener("ended",()=>{video.currentTime=bounds()[0];video.play().catch(()=>{});});
+    if(video.readyState>=1)video.currentTime=bounds()[0];
+  }
   function renderInstagramTicker() {
     const section=content.sections.find(entry=>entry.id==="instagram-feed");
     const ticker=document.querySelector(".instagram-ticker");
@@ -588,12 +596,12 @@
       card.href=item.permalink;card.target="_blank";card.rel="noopener noreferrer";
       card.style.width=size+"px";
       const img=document.createElement(item.video?"video":"img");
-      if(item.video){img.muted=true;img.defaultMuted=true;img.setAttribute("muted","");img.autoplay=true;img.loop=true;img.playsInline=true;img.poster=item.image;img.src=item.video;img.style.cssText="display:block;width:100%;height:100%;aspect-ratio:1;object-fit:cover;pointer-events:none";img.addEventListener("error",()=>{const fallback=document.createElement("img");fallback.src=item.image;fallback.alt="Instagram video";img.replaceWith(fallback);},{once:true});}else img.src=item.image;
+      if(item.video){img.muted=true;img.defaultMuted=true;img.setAttribute("muted","");img.autoplay=true;img.loop=true;img.playsInline=true;img.poster=item.image;img.src=item.video;const clip=settings.instagramVideoClips?.[item.id]||{};img.dataset.clip=JSON.stringify(clip);bindTickerClip(img,clip);img.style.cssText="display:block;width:100%;height:100%;aspect-ratio:1;object-fit:cover;pointer-events:none";img.addEventListener("error",()=>{const fallback=document.createElement("img");fallback.src=item.image;fallback.alt="Instagram video";img.replaceWith(fallback);},{once:true});}else img.src=item.image;
       img.alt=item.media_type==="VIDEO"?"Instagram video":"Instagram post";
       card.append(img);group.append(card);
     }
     track.replaceChildren(group);
-    if(scrolling){const duplicate=group.cloneNode(true);duplicate.setAttribute("aria-hidden","true");duplicate.querySelectorAll("a").forEach(a=>a.tabIndex=-1);track.append(duplicate);}
+    if(scrolling){const duplicate=group.cloneNode(true);duplicate.setAttribute("aria-hidden","true");duplicate.querySelectorAll("a").forEach(a=>a.tabIndex=-1);track.append(duplicate);duplicate.querySelectorAll("video").forEach(v=>bindTickerClip(v,JSON.parse(v.dataset.clip||"{}")));}
   }
   setInterval(()=>{if(content)void refreshInstagramFeed();},120000);
 
