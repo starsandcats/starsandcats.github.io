@@ -21,33 +21,18 @@
       "live": "5147326762c7e4dc904840e27d9843ef1306b2c5"
     }
   },
-  "testRevision": "7a741203ba5fec7b0c6708c968953048ed01f7ba",
-  "previous": "917b2da249c601758c4df605d81b66ff7a4d3fa7",
+  "testRevision": "2ff1f09e8e2a8af6949e388b574dafdb9ccc2859",
+  "previous": "2d2a5c34dbdf73fd15fcac9300a7ce8fa62cf291",
   "changes": [
     {
-      "path": "animations/index.html",
-      "before": "a82cd604ecf29baef79a048cbd8702a3c0634869",
-      "after": "308ed533d3d98e3f6cbd4f90f237390acfdb0a6d"
-    },
-    {
-      "path": "content/homepage.json",
-      "before": "ee309cd537786d9334cd98df758a6943be074e8c",
-      "after": "5147326762c7e4dc904840e27d9843ef1306b2c5"
-    },
-    {
       "path": "content/website-release.json",
-      "before": null,
-      "after": "0b2566073efebe2cf4db0836284236455080d518"
-    },
-    {
-      "path": "images/animation/rawcryptid.gif",
-      "before": null,
-      "after": "f0b92754ab4ece07353df602286268b30c13f834"
+      "before": "0b2566073efebe2cf4db0836284236455080d518",
+      "after": "87451146b68a5aee9b39baef240c9827d36aef8a"
     },
     {
       "path": "index.html",
-      "before": "99a0ce09af745e214425811f8a7de04c9505399d",
-      "after": "4e7d8ee21a1e03b1cde75e7af5bd0abdcc833e54"
+      "before": "4e7d8ee21a1e03b1cde75e7af5bd0abdcc833e54",
+      "after": "e0aaecd75400b3edfddc441c50ebf4bb303a1514"
     }
   ]
 }
