@@ -267,22 +267,46 @@
         {
           "id": "featured-illustration-1",
           "assetId": "butchers",
-          "visible": true
+          "visible": true,
+          "settings": {
+            "zoom": 2.75,
+            "positionX": 1,
+            "positionY": 0
+          },
+          "responsive": {}
         },
         {
           "id": "featured-illustration-2",
           "assetId": "paulo",
-          "visible": true
+          "visible": true,
+          "settings": {
+            "positionX": 21,
+            "positionY": 100,
+            "zoom": 1.15
+          },
+          "responsive": {}
         },
         {
           "id": "featured-illustration-3",
           "assetId": "petersteele",
-          "visible": true
+          "visible": true,
+          "settings": {
+            "positionX": 51,
+            "positionY": 5,
+            "zoom": 2.5
+          },
+          "responsive": {}
         },
         {
           "id": "featured-illustration-4",
           "assetId": "ripped",
-          "visible": true
+          "visible": true,
+          "settings": {
+            "zoom": 1.95,
+            "positionX": 31,
+            "positionY": 0
+          },
+          "responsive": {}
         }
       ]
     },
