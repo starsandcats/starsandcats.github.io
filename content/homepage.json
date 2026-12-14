@@ -382,7 +382,8 @@
           "18396524686178663",
           "17966021043037323",
           "18199064992398982",
-          "18096864634634629"
+          "18096864634634629",
+          "18132972835545990"
         ],
         "tickerTabletSize": 180,
         "tickerTabletGap": 10,
@@ -398,6 +399,16 @@
           "18096864634634629": {
             "start": 0,
             "end": null
+          },
+          "18132972835545990": {
+            "start": 4.1,
+            "end": null
+          }
+        },
+        "instagramVideoOverrides": {
+          "18132972835545990": {
+            "path": "images/starsmanager-library/64a185d5-de6a-46ea-8888-bcdecb2a6883/BBCA66B9-91E8-46A6-BB2B-890EF56204C8.mp4",
+            "permalink": "https://www.instagram.com/reel/DXXiy1KgvQ4/"
           }
         }
       },
