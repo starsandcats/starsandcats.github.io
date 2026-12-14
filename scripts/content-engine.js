@@ -727,7 +727,7 @@
   /* RESPONSIVE STYLES */
 
   function installStyles() {
-    const top=document.createElement("button");top.type="button";top.textContent="↑";top.setAttribute("aria-label","Scroll back to top");top.title="Back to top";top.style.cssText="position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom, 0px));z-index:50;width:44px;height:44px;border:1px solid #777;border-radius:50%;background:#111;color:white;font-size:24px;cursor:pointer";top.hidden=true;document.body.append(top);const updateTop=()=>{top.hidden=window.scrollY<400;};window.addEventListener("scroll",updateTop,{passive:true});top.onclick=()=>window.scrollTo({top:0,behavior:reducedMotion.matches?"auto":"smooth"});updateTop();
+    if(!document.getElementById("stars-back-top")){const top=document.createElement("button");top.type="button";top.textContent="↑";top.setAttribute("aria-label","Scroll back to top");top.title="Back to top";top.style.cssText="position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom, 0px));z-index:50;width:44px;height:44px;border:1px solid #777;border-radius:50%;background:#111;color:white;font-size:24px;cursor:pointer";top.hidden=true;document.body.append(top);const updateTop=()=>{top.hidden=window.scrollY<400;};window.addEventListener("scroll",updateTop,{passive:true});top.onclick=()=>window.scrollTo({top:0,behavior:reducedMotion.matches?"auto":"smooth"});updateTop();}
     const style =
       document.createElement("style");
 
