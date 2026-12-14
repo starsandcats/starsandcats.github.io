@@ -356,7 +356,9 @@
           "17850548850629696",
           "17927001174207332",
           "18396524686178663",
-          "17966021043037323"
+          "17966021043037323",
+          "18199064992398982",
+          "18096864634634629"
         ],
         "tickerTabletSize": 180,
         "tickerTabletGap": 10,
@@ -366,8 +368,14 @@
         "tickerMobileGap": 10,
         "tickerMobileDuration": 36,
         "tickerMobileTop": 57,
-        "tickerTop": 78,
-        "tickerSize": 120
+        "tickerTop": 88,
+        "tickerSize": 137,
+        "instagramVideoClips": {
+          "18096864634634629": {
+            "start": 0,
+            "end": null
+          }
+        }
       },
       "items": [
         {
