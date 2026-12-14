@@ -546,6 +546,102 @@
     });
   }
 
+  let instagramFeed = null, instagramLoading = false;
+  async function refreshInstagramFeed() {
+    if (instagramLoading) return;
+    instagramLoading=true;
+    try {
+      const response=await fetch("https://starsmanager-backend.onrender.com/api/instagram/feed?mode=live",{credentials:"omit",cache:"no-store"});
+      const result=await response.json();
+      if(!response.ok || !result.success || !Array.isArray(result.media)) throw Error("Feed unavailable");
+      instagramFeed=result.media;
+      renderInstagramTicker();
+    } catch { if(!instagramFeed) {instagramFeed=[];renderInstagramTicker();} }
+    finally {instagramLoading=false;}
+  }
+  function bindTickerClip(video,clip={}) {
+    const bounds=()=>{const d=Number.isFinite(video.duration)?video.duration:86400;const start=Math.min(Math.max(0,Number(clip.start)||0),Math.max(0,d-.1));return [start,Math.min(d,Math.max(start+.1,clip.end==null?d:Number(clip.end)))];};
+    video.loop=false;
+    video.addEventListener("loadedmetadata",()=>{video.currentTime=bounds()[0];});
+    video.addEventListener("timeupdate",()=>{const [a,b]=bounds();if(video.currentTime>=b||video.currentTime<a-.1)video.currentTime=a;});
+    video.addEventListener("ended",()=>{video.currentTime=bounds()[0];video.play().catch(()=>{});});
+    if(video.readyState>=1)video.currentTime=bounds()[0];
+  }
+  function renderInstagramTicker() {
+    const section=content.sections.find(entry=>entry.id==="instagram-feed");
+    const ticker=document.querySelector(".instagram-ticker");
+    const track=ticker?.querySelector(".ticker-track");
+    if(!section || !track)return;
+    const settings=section.settings || {};
+    const ids=settings.instagramPostIds || [];
+    const items=ids.map(id=>instagramFeed?.find(p=>p.id===id)).filter(Boolean);
+    ticker.hidden=section.visible===false || !items.length;
+    if(ticker.hidden)return;
+    const device=getDevice(section);
+    const prefix=device==="mobile"?"tickerMobile":device==="tablet"?"tickerTablet":"ticker";
+    const size=number(settings[prefix+"Size"]??settings.tickerSize,180,60,320);
+    const gap=number(settings[prefix+"Gap"]??settings.tickerGap,10,0,80);
+    ticker.style.top=number(settings[prefix+"Top"]??settings.tickerTop,device==="mobile"?57:53,10,90)+"%";
+    track.style.animationDuration=number(settings[prefix+"Duration"]??settings.tickerDuration,36,5,120)+"s";
+    track.style.animationDirection=settings.tickerDirection==="left"?"reverse":"normal";
+    const scrolling=settings.tickerAutoplay!==false && !reducedMotion.matches;
+    track.style.animationName=scrolling?"":"none";
+    ticker.querySelector(".ticker-window").style.overflowX=scrolling?"":"auto";
+    const group=document.createElement("div");
+    group.className="ticker-group";
+    group.style.gap=gap+"px";group.style.paddingRight=gap+"px";
+    const repeats=scrolling?Math.max(1,Math.ceil(window.innerWidth/(items.length*(size+gap)))):1;
+    for(let i=0;i<repeats;i++)for(const item of items){
+      const card=document.createElement("a");
+      card.href=item.permalink;card.target="_blank";card.rel="noopener noreferrer";
+      card.style.width=size+"px";
+      const img=document.createElement(item.video?"video":"img");
+      if(item.video){img.muted=true;img.defaultMuted=true;img.setAttribute("muted","");img.autoplay=true;img.loop=true;img.playsInline=true;img.poster=item.image;img.src=item.video;const clip=settings.instagramVideoClips?.[item.id]||{};img.dataset.clip=JSON.stringify(clip);bindTickerClip(img,clip);img.style.cssText="display:block;width:100%;height:100%;aspect-ratio:1;object-fit:cover;pointer-events:none";img.addEventListener("error",()=>{const fallback=document.createElement("img");fallback.src=item.image;fallback.alt="Instagram video";img.replaceWith(fallback);},{once:true});}else img.src=item.image;
+      img.alt=item.media_type==="VIDEO"?"Instagram video":"Instagram post";
+      card.append(img);group.append(card);
+    }
+    track.replaceChildren(group);
+    if(scrolling){const duplicate=group.cloneNode(true);duplicate.setAttribute("aria-hidden","true");duplicate.querySelectorAll("a").forEach(a=>a.tabIndex=-1);track.append(duplicate);duplicate.querySelectorAll("video").forEach(v=>bindTickerClip(v,JSON.parse(v.dataset.clip||"{}")));}
+  }
+  setInterval(()=>{if(content)void refreshInstagramFeed();},120000);
+
+  function renderFeaturedGalleries() {
+    const destinations = {
+      "featured-illustration": "/illustrations/",
+      "featured-animation": "/animations/",
+      "featured-client-work": "/client-projects/"
+    };
+    for (const [id, destination] of Object.entries(destinations)) {
+      const section = content.sections.find(entry => entry.id === id);
+      const container = document.getElementById(id);
+      const row = container?.querySelector(".featured-row");
+      if (!section || !row) continue;
+      container.hidden = section.visible === false;
+      const nav = document.querySelector('.hero-detail a[href="#' + id + '"]');
+      if (nav) nav.hidden = container.hidden;
+      const settings = section.settings || {};
+      const gap = number(settings.gap, 12, 0, 80);
+      row.style.gap = gap + "px";
+      const device = getDevice(section);
+      const columns = Math.round(number(device === "mobile" ? settings.mobileColumns : device === "tablet" ? settings.tabletColumns : settings.columns, device === "mobile" ? 1 : device === "tablet" ? 3 : 5, 1, 6));
+      row.replaceChildren();
+      for (const item of getSectionItems(section, device)) {
+        const asset = item.asset;
+        const card = document.createElement(asset.type === "video" ? "div" : "a");
+        card.className = "featured-card";
+        card.style.flexBasis = "calc((100% - " + (gap * (columns - 1)) + "px) / " + columns + ")";
+        if (card.tagName === "A") {
+          card.href = id === "featured-client-work" && asset.path.startsWith("images/clients/fishtank/") ? "/client-projects/clients/fishtank/" : id === "featured-client-work" && asset.path.startsWith("images/clients/dbs/") ? "/client-projects/clients/dbs/" : destination;
+        }
+        const media = createMedia(asset);
+        media.style.width = "100%";
+        if (asset.type === "video") media.style.aspectRatio = "16 / 9";
+        card.append(media);
+        row.append(card);
+      }
+    }
+  }
+
   /* FULL-SCREEN ARTWORK VIEWER */
 
   function openLightbox(media, trigger) {
@@ -838,6 +934,16 @@
       }
 
       renderSelectedWork(selectedWork);
+      renderFeaturedGalleries();
+      renderInstagramTicker();
+      void refreshInstagramFeed();
+      let featuredWidth = window.innerWidth;
+      window.addEventListener('resize', () => {
+        if (window.innerWidth === featuredWidth) return;
+        featuredWidth = window.innerWidth;
+        renderFeaturedGalleries();
+        renderInstagramTicker();
+      });
 
       initializeResponsiveUpdates();
 
