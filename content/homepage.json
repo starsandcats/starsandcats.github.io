@@ -207,7 +207,12 @@
           "id": "wallpaper-3",
           "assetId": "4a8e8aa2-a8a4-4a50-8c0f-bdff1c3d5903",
           "visible": true,
-          "settings": {},
+          "settings": {
+            "positionY": 0,
+            "positionX": 55,
+            "fit": "contain",
+            "zoom": 1.1
+          },
           "responsive": {}
         },
         {
