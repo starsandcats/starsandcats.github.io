@@ -47,6 +47,16 @@
       "type": "image",
       "path": "images/clients/dbs/dbsthumbnail.jpg",
       "alt": "dbs-cover"
+    },
+    "4a8e8aa2-a8a4-4a50-8c0f-bdff1c3d5903": {
+      "type": "image",
+      "path": "images/illustration/justice.jpg",
+      "alt": "justice"
+    },
+    "d24d7305-70f0-4722-815b-c78dc7dbcf74": {
+      "type": "image",
+      "path": "images/illustration/necrodancer.jpeg",
+      "alt": "necrodancer"
     }
   },
   "sections": [
@@ -195,7 +205,7 @@
         },
         {
           "id": "wallpaper-3",
-          "assetId": "dbs",
+          "assetId": "4a8e8aa2-a8a4-4a50-8c0f-bdff1c3d5903",
           "visible": true,
           "settings": {},
           "responsive": {}
@@ -209,6 +219,16 @@
             "positionX": 39,
             "fit": "cover",
             "zoom": 1
+          },
+          "responsive": {}
+        },
+        {
+          "id": "1e298e15-dc84-46b4-9562-88030e142fb8",
+          "assetId": "d24d7305-70f0-4722-815b-c78dc7dbcf74",
+          "visible": true,
+          "settings": {
+            "positionX": 56,
+            "positionY": 59
           },
           "responsive": {}
         }
