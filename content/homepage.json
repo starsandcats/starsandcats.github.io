@@ -210,7 +210,7 @@
           "settings": {
             "positionY": 0,
             "positionX": 55,
-            "fit": "contain",
+            "fit": "cover",
             "zoom": 1.1
           },
           "responsive": {}
