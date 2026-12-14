@@ -267,22 +267,46 @@
         {
           "id": "featured-illustration-1",
           "assetId": "butchers",
-          "visible": true
+          "visible": true,
+          "settings": {
+            "zoom": 2.75,
+            "positionX": 1,
+            "positionY": 0
+          },
+          "responsive": {}
         },
         {
           "id": "featured-illustration-2",
           "assetId": "paulo",
-          "visible": true
+          "visible": true,
+          "settings": {
+            "positionX": 21,
+            "positionY": 100,
+            "zoom": 1.15
+          },
+          "responsive": {}
         },
         {
           "id": "featured-illustration-3",
           "assetId": "petersteele",
-          "visible": true
+          "visible": true,
+          "settings": {
+            "positionX": 51,
+            "positionY": 5,
+            "zoom": 2.5
+          },
+          "responsive": {}
         },
         {
           "id": "featured-illustration-4",
           "assetId": "ripped",
-          "visible": true
+          "visible": true,
+          "settings": {
+            "zoom": 1.95,
+            "positionX": 31,
+            "positionY": 0
+          },
+          "responsive": {}
         }
       ]
     },
@@ -356,7 +380,10 @@
           "17850548850629696",
           "17927001174207332",
           "18396524686178663",
-          "17966021043037323"
+          "17966021043037323",
+          "18199064992398982",
+          "18096864634634629",
+          "18132972835545990"
         ],
         "tickerTabletSize": 180,
         "tickerTabletGap": 10,
@@ -366,8 +393,24 @@
         "tickerMobileGap": 10,
         "tickerMobileDuration": 36,
         "tickerMobileTop": 57,
-        "tickerTop": 78,
-        "tickerSize": 120
+        "tickerTop": 88,
+        "tickerSize": 137,
+        "instagramVideoClips": {
+          "18096864634634629": {
+            "start": 0,
+            "end": null
+          },
+          "18132972835545990": {
+            "start": 4.1,
+            "end": null
+          }
+        },
+        "instagramVideoOverrides": {
+          "18132972835545990": {
+            "path": "images/starsmanager-library/64a185d5-de6a-46ea-8888-bcdecb2a6883/BBCA66B9-91E8-46A6-BB2B-890EF56204C8.mp4",
+            "permalink": "https://www.instagram.com/reel/DXXiy1KgvQ4/"
+          }
+        }
       },
       "items": [
         {

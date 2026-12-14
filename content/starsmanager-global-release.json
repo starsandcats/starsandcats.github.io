@@ -17,22 +17,22 @@
       "live": "308ed533d3d98e3f6cbd4f90f237390acfdb0a6d"
     },
     "content/homepage.json": {
-      "test": "8723421e1665984da61dd0dfd70d06273afc0be7",
-      "live": "5147326762c7e4dc904840e27d9843ef1306b2c5"
+      "test": "e21dbc15bcb23980f966d8bcbfaf79f4061335c4",
+      "live": "cb85183a6b87658dd7064db074bbf63561bbab8c"
     }
   },
-  "testRevision": "2ff1f09e8e2a8af6949e388b574dafdb9ccc2859",
-  "previous": "2d2a5c34dbdf73fd15fcac9300a7ce8fa62cf291",
+  "testRevision": "76c29bcc909df2681ac6d0009228ea31b685bb9f",
+  "previous": "e8f6bdb83689e3bde3009d8b8f8f2d8ae0580c63",
   "changes": [
     {
-      "path": "content/website-release.json",
-      "before": "0b2566073efebe2cf4db0836284236455080d518",
-      "after": "87451146b68a5aee9b39baef240c9827d36aef8a"
+      "path": "content/homepage.json",
+      "before": "5147326762c7e4dc904840e27d9843ef1306b2c5",
+      "after": "cb85183a6b87658dd7064db074bbf63561bbab8c"
     },
     {
-      "path": "index.html",
-      "before": "4e7d8ee21a1e03b1cde75e7af5bd0abdcc833e54",
-      "after": "e0aaecd75400b3edfddc441c50ebf4bb303a1514"
+      "path": "images/starsmanager-library/64a185d5-de6a-46ea-8888-bcdecb2a6883/BBCA66B9-91E8-46A6-BB2B-890EF56204C8.mp4",
+      "before": null,
+      "after": "335777ba853e4a722a8833c5aae8182cee65d652"
     }
   ]
 }
