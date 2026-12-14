@@ -635,8 +635,13 @@
         }
         const media = createMedia(asset);
         media.style.width = "100%";
-        if (asset.type === "video") media.style.aspectRatio = "16 / 9";
-        card.append(media);
+        const framing=getItemSettings(section,item,device);
+        const ratio=id==="featured-animation"||asset.type==="video"?"16 / 9":"1";
+        const frame=document.createElement("div");
+        frame.style.cssText="width:100%;overflow:hidden;aspect-ratio:"+ratio;
+        applyArtworkSettings(media,{...framing,fit:framing.fit||(id==="featured-animation"?"contain":"cover")});
+        frame.append(media);
+        card.append(frame);
         row.append(card);
       }
     }
@@ -719,6 +724,7 @@
   /* RESPONSIVE STYLES */
 
   function installStyles() {
+    const top=document.createElement("button");top.type="button";top.textContent="↑";top.setAttribute("aria-label","Scroll back to top");top.title="Back to top";top.style.cssText="position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom, 0px));z-index:50;width:44px;height:44px;border:1px solid #777;border-radius:50%;background:#111;color:white;font-size:24px;cursor:pointer";top.hidden=true;document.body.append(top);const updateTop=()=>{top.hidden=window.scrollY<400;};window.addEventListener("scroll",updateTop,{passive:true});top.onclick=()=>window.scrollTo({top:0,behavior:reducedMotion.matches?"auto":"smooth"});updateTop();
     const style =
       document.createElement("style");
 
