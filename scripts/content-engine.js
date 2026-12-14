@@ -562,6 +562,9 @@
   function bindTickerClip(video,clip={}) {
     const bounds=()=>{const d=Number.isFinite(video.duration)?video.duration:86400;const start=Math.min(Math.max(0,Number(clip.start)||0),Math.max(0,d-.1));return [start,Math.min(d,Math.max(start+.1,clip.end==null?d:Number(clip.end)))];};
     video.loop=false;
+    video.muted=true;video.defaultMuted=true;video.playsInline=true;video.autoplay=true;video.preload="auto";video.setAttribute("playsinline","");video.setAttribute("muted","");
+    const startPlayback=()=>{if(video.isConnected && video.paused)video.play().catch(()=>{});};
+    video.addEventListener("canplay",startPlayback);video.addEventListener("loadeddata",startPlayback);requestAnimationFrame(startPlayback);
     video.addEventListener("loadedmetadata",()=>{video.currentTime=bounds()[0];});
     video.addEventListener("timeupdate",()=>{const [a,b]=bounds();if(video.currentTime>=b||video.currentTime<a-.1)video.currentTime=a;});
     video.addEventListener("ended",()=>{video.currentTime=bounds()[0];video.play().catch(()=>{});});
