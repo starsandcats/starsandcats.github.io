@@ -35,7 +35,7 @@
     },
     "rawcryptid": {
       "type": "image",
-      "path": "images/starsmanager-test/animations/rawcryptid.gif",
+      "path": "images/animation/rawcryptid.gif",
       "alt": "rawcryptid"
     },
     "fishtank-cover": {
@@ -47,6 +47,16 @@
       "type": "image",
       "path": "images/clients/dbs/dbsthumbnail.jpg",
       "alt": "dbs-cover"
+    },
+    "4a8e8aa2-a8a4-4a50-8c0f-bdff1c3d5903": {
+      "type": "image",
+      "path": "images/illustration/justice.jpg",
+      "alt": "justice"
+    },
+    "d24d7305-70f0-4722-815b-c78dc7dbcf74": {
+      "type": "image",
+      "path": "images/illustration/necrodancer.jpg",
+      "alt": "necrodancer"
     }
   },
   "sections": [
@@ -195,9 +205,14 @@
         },
         {
           "id": "wallpaper-3",
-          "assetId": "dbs",
+          "assetId": "4a8e8aa2-a8a4-4a50-8c0f-bdff1c3d5903",
           "visible": true,
-          "settings": {},
+          "settings": {
+            "positionY": 0,
+            "positionX": 55,
+            "fit": "cover",
+            "zoom": 1.1
+          },
           "responsive": {}
         },
         {
@@ -209,6 +224,16 @@
             "positionX": 39,
             "fit": "cover",
             "zoom": 1
+          },
+          "responsive": {}
+        },
+        {
+          "id": "1e298e15-dc84-46b4-9562-88030e142fb8",
+          "assetId": "d24d7305-70f0-4722-815b-c78dc7dbcf74",
+          "visible": true,
+          "settings": {
+            "positionX": 56,
+            "positionY": 59
           },
           "responsive": {}
         }
@@ -380,10 +405,11 @@
           "17850548850629696",
           "17927001174207332",
           "18396524686178663",
-          "17966021043037323",
           "18096864634634629",
           "18132972835545990",
-          "18199064992398982_18392572204231091"
+          "17966021043037323_18068868743795784",
+          "18199064992398982_18392572204231091",
+          "18328438570172882_18103739779660826"
         ],
         "tickerTabletSize": 180,
         "tickerTabletGap": 10,
@@ -394,7 +420,7 @@
         "tickerMobileDuration": 36,
         "tickerMobileTop": 57,
         "tickerTop": 88,
-        "tickerSize": 189,
+        "tickerSize": 137,
         "instagramVideoClips": {
           "18096864634634629": {
             "start": 0,
@@ -410,8 +436,7 @@
             "path": "images/starsmanager-library/64a185d5-de6a-46ea-8888-bcdecb2a6883/BBCA66B9-91E8-46A6-BB2B-890EF56204C8.mp4",
             "permalink": "https://www.instagram.com/reel/DXXiy1KgvQ4/"
           }
-        },
-        "tickerGap": 18
+        }
       },
       "items": [
         {

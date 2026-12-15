@@ -1,0 +1,38 @@
+{
+  "baselines": {
+    "client-projects/clients/fishtank-2/index.html": {
+      "test": null,
+      "live": null
+    },
+    "client-projects/index.html": {
+      "test": "9dceea743d92c17075d0fef63f1f66042294661a",
+      "live": "4d7355e965781f597a00b7fccf0aa9fad7437c41"
+    },
+    "illustrations/index.html": {
+      "test": "2ae1fcfcf6b1c4e2de686198c0bca56681b5c4ee",
+      "live": "90c746b3b8d955616cdf10074e048d6b6e7f81ce"
+    },
+    "animations/index.html": {
+      "test": "377e7f9244257e3a14f1f92e2d073b9b52026096",
+      "live": "308ed533d3d98e3f6cbd4f90f237390acfdb0a6d"
+    },
+    "content/homepage.json": {
+      "test": "e21dbc15bcb23980f966d8bcbfaf79f4061335c4",
+      "live": "cb85183a6b87658dd7064db074bbf63561bbab8c"
+    }
+  },
+  "testRevision": "76c29bcc909df2681ac6d0009228ea31b685bb9f",
+  "previous": "e8f6bdb83689e3bde3009d8b8f8f2d8ae0580c63",
+  "changes": [
+    {
+      "path": "content/homepage.json",
+      "before": "5147326762c7e4dc904840e27d9843ef1306b2c5",
+      "after": "cb85183a6b87658dd7064db074bbf63561bbab8c"
+    },
+    {
+      "path": "images/starsmanager-library/64a185d5-de6a-46ea-8888-bcdecb2a6883/BBCA66B9-91E8-46A6-BB2B-890EF56204C8.mp4",
+      "before": null,
+      "after": "335777ba853e4a722a8833c5aae8182cee65d652"
+    }
+  ]
+}
