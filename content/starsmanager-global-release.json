@@ -13,26 +13,96 @@
       "live": "90c746b3b8d955616cdf10074e048d6b6e7f81ce"
     },
     "animations/index.html": {
-      "test": "377e7f9244257e3a14f1f92e2d073b9b52026096",
-      "live": "308ed533d3d98e3f6cbd4f90f237390acfdb0a6d"
+      "test": "ece0bb88ebb492e8808d143ddd6e891b7a35085e",
+      "live": "c62fe8096d55136a02786ca4d3f7c7747713c682"
     },
     "content/homepage.json": {
       "test": "e21dbc15bcb23980f966d8bcbfaf79f4061335c4",
       "live": "cb85183a6b87658dd7064db074bbf63561bbab8c"
     }
   },
-  "testRevision": "76c29bcc909df2681ac6d0009228ea31b685bb9f",
-  "previous": "e8f6bdb83689e3bde3009d8b8f8f2d8ae0580c63",
+  "testRevision": "bfd6aa8e00da45cdf1a97ed7a640bd06b3c0cde3",
+  "previous": "458a96578b1c752f3be558ce1489b3299a1112b5",
   "changes": [
     {
-      "path": "content/homepage.json",
-      "before": "5147326762c7e4dc904840e27d9843ef1306b2c5",
-      "after": "cb85183a6b87658dd7064db074bbf63561bbab8c"
+      "path": "animations/index.html",
+      "before": "d3f7337e3d6451cfad179e0d2a5e16d9eab6d5bb",
+      "after": "c62fe8096d55136a02786ca4d3f7c7747713c682"
     },
     {
-      "path": "images/starsmanager-library/64a185d5-de6a-46ea-8888-bcdecb2a6883/BBCA66B9-91E8-46A6-BB2B-890EF56204C8.mp4",
+      "path": "images/animation/0c0454b73e41343fc737e189-Dream-3.gif",
       "before": null,
-      "after": "335777ba853e4a722a8833c5aae8182cee65d652"
+      "after": "b387c91806f30e1fb1f94e1c20e6c2a8541b1590"
+    },
+    {
+      "path": "images/animation/12c5deb599e2105636afa163-Dream-3.gif",
+      "before": null,
+      "after": "4fcd2928ef1842e298ffed24135121bcb901fde6"
+    },
+    {
+      "path": "images/animation/26a3e209b42ee16d48a91307-Dream-3.gif",
+      "before": null,
+      "after": "646055e1fd32eaa95b06c72bb1cd8256e5585618"
+    },
+    {
+      "path": "images/animation/729bf7d014ea2574eaa8d664-Dream-3.gif",
+      "before": null,
+      "after": "e590b546a4667bb350c7533690218b6fca29fe6f"
+    },
+    {
+      "path": "images/animation/a039f7a4aec42050d56a9f09-Dream-3.gif",
+      "before": null,
+      "after": "6125b75d3ceee957f9aa476c4bf174fd82feb087"
+    },
+    {
+      "path": "images/animation/a5f486761e0fab3620ba9e9f-Dream-3.gif",
+      "before": null,
+      "after": "34731d0dfe1147e15170e515d983da977ee8f42e"
+    },
+    {
+      "path": "images/animation/Dream-3.gif",
+      "before": null,
+      "after": "b9e623970e7e9bbd7c3eb61526ed2915a801d27a"
+    },
+    {
+      "path": "images/animation/ebd2ba8733ca4e2b96472b0a-Dream-3.gif",
+      "before": null,
+      "after": "dceafa6034fe6584b8f8071a03ff1823242890e1"
+    },
+    {
+      "path": "images/animation/f0ef0e30dc40df3e9cf28173-Dream-3.gif",
+      "before": null,
+      "after": "99b3b70683917322f4f6433e4168a1bc558bb4de"
+    },
+    {
+      "path": "images/animation/fishtank3crew.GIF",
+      "before": null,
+      "after": "300796f294a35ce4a68a44edea33d615829114ac"
+    },
+    {
+      "path": "images/animation/fishtank3op.GIF",
+      "before": null,
+      "after": "ad0730dd5b5885a5cd065a3020194d4474aafd26"
+    },
+    {
+      "path": "images/animation/fishtankballbrothers3op.GIF",
+      "before": null,
+      "after": "cc2b283f81f290da47a19b36c925fa49670708c5"
+    },
+    {
+      "path": "images/animation/IMG_8538.gif",
+      "before": null,
+      "after": "7a2257849be9fe07213e0f64fe29c3797ec510de"
+    },
+    {
+      "path": "images/animation/pileoftrash.GIF",
+      "before": null,
+      "after": "335c3cbcc343b1b450589dc0f343d800a3a90a02"
+    },
+    {
+      "path": "images/animation/washedup.GIF",
+      "before": null,
+      "after": "9ccca28c7375b6e44ba6b910066901e2ebfd48d2"
     }
   ]
 }
