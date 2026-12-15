@@ -273,6 +273,54 @@
           "savedAt": "2026-12-11T20:09:45.357Z"
         }
       }
+    },
+    "animations": {
+      "id": "animations",
+      "name": "Animation",
+      "source": "d3f7337e3d6451cfad179e0d2a5e16d9eab6d5bb",
+      "order": 30,
+      "navigation": true,
+      "archived": false,
+      "inherit": true,
+      "fullscreen": false,
+      "customNavigation": false,
+      "modules": [
+        {
+          "type": "gallery",
+          "name": "Gallery artwork",
+          "text": "",
+          "media": [
+            "images/animation/DBS_gun_Animation_Final.gif"
+          ],
+          "align": "center",
+          "desktop": 3,
+          "tablet": 2,
+          "mobile": 1,
+          "space": 20,
+          "interactionId": "legacy-gallery-0",
+          "interactions": {
+            "desktop": {
+              "gallery": {
+                "viewer": true
+              }
+            },
+            "tablet": {
+              "gallery": {
+                "viewer": true
+              }
+            },
+            "mobile": {
+              "gallery": {
+                "viewer": true
+              }
+            }
+          }
+        }
+      ],
+      "chrome": {
+        "appearance": {},
+        "sizes": {}
+      }
     }
   },
   "chrome": {
