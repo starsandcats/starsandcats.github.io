@@ -265,7 +265,7 @@
         },
         {
           "id": "selected-3",
-          "assetId": "dbs",
+          "assetId": "d24d7305-70f0-4722-815b-c78dc7dbcf74",
           "visible": true
         },
         {
@@ -422,7 +422,7 @@
         "tickerMobileDuration": 36,
         "tickerMobileTop": 57,
         "tickerTop": 88,
-        "tickerSize": 200,
+        "tickerSize": 198,
         "instagramVideoClips": {
           "18096864634634629": {
             "start": 0,
