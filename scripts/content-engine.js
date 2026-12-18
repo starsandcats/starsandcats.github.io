@@ -1335,6 +1335,23 @@ globalThis.starsObjects = function starsObjects(
     base.delete(n);
   }
   function geometry(n, g) {
+    if (n.matches(".instagram-ticker")) {
+      n.style.translate = "0px " + g.y + "px";
+      n.style.scale = "none";
+      n.style.rotate = "none";
+      n.style.width = "100%";
+      n.style.left = "0";
+      const factor = Math.max(.05, Math.min(20, g.sy || 1));
+      for (const child of n.querySelectorAll(".ticker-group a,.ticker-group,.ticker-caption,.ticker-caption button")) {
+        const props = child.matches(".ticker-group a") ? ["width"] : child.matches(".ticker-group") ? ["gap","paddingRight"] : ["fontSize","gap","paddingTop","paddingBottom","paddingLeft","paddingRight"];
+        for (const p of props) {
+          const key = "starsTickerBase" + p;
+          if (!child.dataset[key]) child.dataset[key] = String(parseFloat(win.getComputedStyle(child)[p]) || 0);
+          child.style[p] = Number(child.dataset[key]) * factor + "px";
+        }
+      }
+      return;
+    }
     n.style.translate = g.x + "px " + g.y + "px";
     n.style.scale = g.sx + " " + g.sy;
     n.style.rotate = g.rotation + "deg";
@@ -1372,7 +1389,7 @@ globalThis.starsObjects = function starsObjects(
       width: "width",
       height: "height",
     }))
-      if (g[p] != null) set(k, g[p] + "px");
+      if (g[p] != null && !(n.matches(".instagram-ticker") && ["width","height"].includes(p))) set(k, g[p] + "px");
     for (const [p, k] of Object.entries({
       fit: "objectFit",
       color: "color",
