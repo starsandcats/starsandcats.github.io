@@ -1040,6 +1040,16 @@
         renderInstagramTicker();
       });
 
+      function applyNativeLayouts(){
+        const device=window.__starsPreviewDevice||getDevice(wallpaper||content.sections[0]);
+        for(const [key,g] of Object.entries(content.nativeLayouts?.[device]||{})){
+          if(!/^body>([a-z0-9-]+:nth-of-type\([0-9]+\)>?)+$/.test(key)||!g||!["x","y","sx","sy","rotation"].every(k=>Number.isFinite(g[k])))continue;
+          const node=document.querySelector(key);if(!node)continue;
+          node.style.translate=g.x+"px "+g.y+"px";node.style.scale=g.sx+" "+g.sy;node.style.rotate=g.rotation+"deg";
+        }
+      }
+      new MutationObserver(applyNativeLayouts).observe(document.body,{childList:true,subtree:true});
+      window.addEventListener("resize",applyNativeLayouts);applyNativeLayouts();
       initializeResponsiveUpdates();
 
       console.log(
