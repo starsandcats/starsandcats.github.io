@@ -987,7 +987,27 @@
             else{observer=new IntersectionObserver(entries=>{for(const entry of entries)if(entry.isIntersecting){play();if(f.trigger==="entrance")observer.disconnect();}},{threshold:.15});observer.observe(node);}
           }
 
-          const apply=()=>{node.hidden=!!e.hiddenOn?.[getDevice(section)];node.style.display=node.hidden?"none":"";const g=e.geometry?.[getDevice(section)]||{};node.style.position="relative";node.style.zIndex=String(Math.max(0,Math.min(99,Number(g.layer)||0)));node.style.transform="translate("+number(g.x,0,-200,200)+"%,"+number(g.y,0,-200,200)+"%) scale("+number(g.width,100,25,200)/100+","+number(g.height,100,25,200)/100+")";};apply();setupEffect();window.addEventListener("resize",()=>{apply();setupEffect();});
+          const apply=()=>{
+            const current=getDevice(section);
+            node.hidden=!!e.hiddenOn?.[current];
+            node.style.display=node.hidden?"none":"";
+            const g=e.geometry?.[current]||{};
+            node.style.position="relative";
+            node.style.zIndex=String(Math.max(0,Math.min(99,Number(g.layer)||0)));
+            node.style.transform="translate("+number(g.x,0,-200,200)+"%,"+number(g.y,0,-200,200)+"%) rotate("+number(g.rotation,0,-180,180)+"deg) scale("+number(g.width,100,25,200)/100+","+number(g.height,100,25,200)/100+")";
+            const d=e.design?.[current]||{};
+            node.style.color=d.textColor||"";
+            node.style.backgroundColor=d.backgroundColor||(e.type==="shape"?"#777":"");
+            node.style.fontFamily=d.fontFamily||"";
+            node.style.fontSize=Number.isInteger(d.fontSize)?d.fontSize+"px":"";
+            node.style.fontWeight=Number.isInteger(d.fontWeight)?String(d.fontWeight):"";
+            node.style.borderWidth=Number.isInteger(d.borderWidth)?d.borderWidth+"px":"";
+            node.style.borderStyle=d.borderWidth===0?"none":(d.borderWidth!==undefined||d.borderColor?"solid":"");
+            node.style.borderColor=d.borderColor||"";
+            node.style.borderRadius=Number.isInteger(d.borderRadius)?d.borderRadius+"px":"";
+            node.style.opacity=Number.isInteger(d.opacity)?String(d.opacity/100):"";
+            node.style.boxShadow=d.shadow?"0 8px 24px #0008":"";
+          };apply();setupEffect();window.addEventListener("resize",()=>{apply();setupEffect();});
         }
         host.append(group);
       }
