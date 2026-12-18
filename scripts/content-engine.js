@@ -959,7 +959,7 @@
           else if(e.type==="shape"){node=document.createElement("div");node.style.cssText="width:100px;height:100px;background:#777";}
           else{node=document.createElement("p");node.textContent=e.text;node.style.cssText="margin:0;white-space:pre-wrap";}
           node.dataset.starsCustom=e.id;group.append(node);
-          const apply=()=>{const g=e.geometry?.[getDevice(section)]||{};node.style.transform="translate("+number(g.x,0,-200,200)+"%,"+number(g.y,0,-200,200)+"%) scale("+number(g.width,100,25,200)/100+","+number(g.height,100,25,200)/100+")";};apply();window.addEventListener("resize",apply);
+          const apply=()=>{const g=e.geometry?.[getDevice(section)]||{};node.style.position="relative";node.style.zIndex=String(Math.max(0,Math.min(99,Number(g.layer)||0)));node.style.transform="translate("+number(g.x,0,-200,200)+"%,"+number(g.y,0,-200,200)+"%) scale("+number(g.width,100,25,200)/100+","+number(g.height,100,25,200)/100+")";};apply();window.addEventListener("resize",apply);
         }
         host.append(group);
       }
