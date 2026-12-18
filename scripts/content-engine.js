@@ -650,7 +650,14 @@
         applyArtworkSettings(media,{...framing,fit:framing.fit||(id==="featured-animation"?"contain":"cover")});
         frame.append(media);
         card.append(frame);
+        const action=geometry.elementAction||"default",link=geometry.elementLink||"";
+        if(action==="none"){card.removeAttribute("href");card.style.cursor="default";}
+        if(action==="link"&&(/^https:\/\//i.test(link)||/^\/(?!\/)[^\\]*$/.test(link))){if(card.tagName==="A")card.href=link;else{card.tabIndex=0;card.setAttribute("role","link");card.addEventListener("click",()=>location.assign(link));card.addEventListener("keydown",e=>{if(e.key==="Enter")location.assign(link);});}}
         row.append(card);
+        const effect=geometry.elementAnimation;
+        if(effect&&effect!=="none"&&!matchMedia("(prefers-reduced-motion: reduce)").matches&&typeof frame.animate==="function"){
+          const observer=new IntersectionObserver(entries=>{if(!entries.some(e=>e.isIntersecting))return;observer.disconnect();const first=effect==="slide"?{opacity:0,transform:"translateY(24px)"}:effect==="zoom"?{opacity:0,transform:"scale(.85)"}:{opacity:0};frame.animate([first,{opacity:1,transform:"none"}],{duration:650,easing:"ease-out"});});observer.observe(card);
+        }
       }
     }
   }
