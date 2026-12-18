@@ -987,7 +987,7 @@
             else{observer=new IntersectionObserver(entries=>{for(const entry of entries)if(entry.isIntersecting){play();if(f.trigger==="entrance")observer.disconnect();}},{threshold:.15});observer.observe(node);}
           }
 
-          const apply=()=>{const g=e.geometry?.[getDevice(section)]||{};node.style.position="relative";node.style.zIndex=String(Math.max(0,Math.min(99,Number(g.layer)||0)));node.style.transform="translate("+number(g.x,0,-200,200)+"%,"+number(g.y,0,-200,200)+"%) scale("+number(g.width,100,25,200)/100+","+number(g.height,100,25,200)/100+")";};apply();setupEffect();window.addEventListener("resize",()=>{apply();setupEffect();});
+          const apply=()=>{node.hidden=!!e.hiddenOn?.[getDevice(section)];node.style.display=node.hidden?"none":"";const g=e.geometry?.[getDevice(section)]||{};node.style.position="relative";node.style.zIndex=String(Math.max(0,Math.min(99,Number(g.layer)||0)));node.style.transform="translate("+number(g.x,0,-200,200)+"%,"+number(g.y,0,-200,200)+"%) scale("+number(g.width,100,25,200)/100+","+number(g.height,100,25,200)/100+")";};apply();setupEffect();window.addEventListener("resize",()=>{apply();setupEffect();});
         }
         host.append(group);
       }
