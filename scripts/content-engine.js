@@ -959,7 +959,20 @@
           else if(e.type==="shape"){node=document.createElement("div");node.style.cssText="width:100px;height:100px;background:#777";}
           else{node=document.createElement("p");node.textContent=e.text;node.style.cssText="margin:0;white-space:pre-wrap";}
           node.dataset.starsCustom=e.id;group.append(node);
-          const apply=()=>{const g=e.geometry?.[getDevice(section)]||{};node.style.position="relative";node.style.zIndex=String(Math.max(0,Math.min(99,Number(g.layer)||0)));node.style.transform="translate("+number(g.x,0,-200,200)+"%,"+number(g.y,0,-200,200)+"%) scale("+number(g.width,100,25,200)/100+","+number(g.height,100,25,200)/100+")";};apply();window.addEventListener("resize",apply);
+          let animation,observer,cleanup=()=>{};
+          function setupEffect(){
+            cleanup();animation?.cancel();observer?.disconnect();
+            const f=e.effects?.[getDevice(section)];if(!f||f.effect==="none"||matchMedia("(prefers-reduced-motion: reduce)").matches||!node.animate)return;
+            const n=f.intensity/100,dist=80*n,axis=["left","right"].includes(f.direction)?"X":"Y",sign=["left","up"].includes(f.direction)?-1:1;
+            const shift="translate"+axis+"("+dist*sign+"px)",base=node.style.transform||"none",combine=t=>(base==="none"?"":base+" ")+t;
+            const frames=f.effect==="fade"?[{opacity:0},{opacity:1}]:f.effect==="slide"?[{opacity:0,transform:combine(shift)},{opacity:1,transform:base}]:f.effect==="zoom"?[{opacity:0,transform:combine("scale("+Math.max(.2,1-n*.8)+")")},{opacity:1,transform:base}]:f.effect==="pulse"?[{transform:base},{transform:combine("scale("+(1+n*.2)+")")},{transform:base}]:[{transform:base},{transform:combine(shift)},{transform:base}];
+            const play=()=>{animation?.cancel();animation=node.animate(frames,{duration:f.duration,delay:f.delay,easing:"ease-in-out",iterations:f.trigger==="continuous"?Infinity:1,direction:f.trigger==="continuous"?"alternate":"normal"});};
+            if(f.trigger==="hover"){node.addEventListener("pointerenter",play);node.addEventListener("focus",play);cleanup=()=>{node.removeEventListener("pointerenter",play);node.removeEventListener("focus",play);};}
+            else if(f.trigger==="continuous")play();
+            else{observer=new IntersectionObserver(entries=>{for(const entry of entries)if(entry.isIntersecting){play();if(f.trigger==="entrance")observer.disconnect();}},{threshold:.15});observer.observe(node);}
+          }
+
+          const apply=()=>{const g=e.geometry?.[getDevice(section)]||{};node.style.position="relative";node.style.zIndex=String(Math.max(0,Math.min(99,Number(g.layer)||0)));node.style.transform="translate("+number(g.x,0,-200,200)+"%,"+number(g.y,0,-200,200)+"%) scale("+number(g.width,100,25,200)/100+","+number(g.height,100,25,200)/100+")";};apply();setupEffect();window.addEventListener("resize",()=>{apply();setupEffect();});
         }
         host.append(group);
       }
