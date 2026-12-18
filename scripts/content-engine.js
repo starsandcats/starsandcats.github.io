@@ -938,7 +938,16 @@
 
       content = data;
       const headings={wallpaper:".hero h1","selected-work":"#work h2","featured-illustration":"#featured-illustration h2","featured-animation":"#featured-animation h2","featured-client-work":"#featured-client-work h2"};
-      for(const section of content.sections||[]){const selector=headings[section.id];if(selector&&typeof section.headingText==="string"){const heading=document.querySelector(selector);if(heading)heading.textContent=section.headingText;}}
+      function applyHeadings(){
+        for(const section of content.sections||[]){
+          const selector=headings[section.id],heading=selector&&document.querySelector(selector);if(!heading)continue;
+          if(typeof section.headingText==="string")heading.textContent=section.headingText;
+          const g=section.headingGeometry?.[getDevice(section)]||{};
+          heading.style.transform="translate("+number(g.x,0,-100,100)+"%, "+number(g.y,0,-100,100)+"%) scale("+number(g.size,100,50,200)/100+")";
+          heading.style.transformOrigin="center";
+        }
+      }
+      applyHeadings();window.addEventListener("resize",applyHeadings);
 
       const wallpaper =
         content.sections.find(
