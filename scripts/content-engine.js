@@ -937,6 +937,8 @@
       validateContent(data);
 
       content = data;
+      const headings={wallpaper:".hero h1","selected-work":"#work h2","featured-illustration":"#featured-illustration h2","featured-animation":"#featured-animation h2","featured-client-work":"#featured-client-work h2"};
+      for(const section of content.sections||[]){const selector=headings[section.id];if(selector&&typeof section.headingText==="string"){const heading=document.querySelector(selector);if(heading)heading.textContent=section.headingText;}}
 
       const wallpaper =
         content.sections.find(
