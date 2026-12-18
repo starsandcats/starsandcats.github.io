@@ -272,6 +272,61 @@
         "appearance": {},
         "sizes": {}
       }
+    },
+    "illustrations": {
+      "id": "illustrations",
+      "name": "Illustrations",
+      "source": "2ca1a26f76cc108d2f12f6614c2550778a2604da",
+      "order": 10,
+      "navigation": true,
+      "archived": false,
+      "inherit": true,
+      "fullscreen": false,
+      "customNavigation": false,
+      "modules": [
+        {
+          "type": "gallery",
+          "name": "Gallery artwork",
+          "text": "",
+          "media": [
+            "images/illustration/butchers.jpg",
+            "images/illustration/paulo.jpg",
+            "images/illustration/petersteele.jpg",
+            "images/illustration/necrodancer.jpg",
+            "images/illustration/justice.jpg",
+            "images/illustration/ubermensch-wish-you-were-here.jpg",
+            "images/illustration/ubermensch-still-life.jpg",
+            "images/illustration/ripped.jpg"
+          ],
+          "align": "center",
+          "desktop": 3,
+          "tablet": 2,
+          "mobile": 1,
+          "space": 20,
+          "interactionId": "legacy-gallery-0",
+          "interactions": {
+            "desktop": {
+              "gallery": {
+                "viewer": true
+              }
+            },
+            "tablet": {
+              "gallery": {
+                "viewer": true
+              }
+            },
+            "mobile": {
+              "gallery": {
+                "viewer": true
+              }
+            }
+          }
+        }
+      ],
+      "chrome": {
+        "appearance": {},
+        "sizes": {}
+      }
     }
   },
   "chrome": {
