@@ -958,6 +958,20 @@
           else if(e.type==="button"){node=document.createElement("a");node.textContent=e.text;node.href=e.link;node.style.cssText="display:inline-block;padding:12px 20px;border:1px solid currentColor;color:inherit";}
           else if(e.type==="shape"){node=document.createElement("div");node.style.cssText="width:100px;height:100px;background:#777";}
           else{node=document.createElement("p");node.textContent=e.text;node.style.cssText="margin:0;white-space:pre-wrap";}
+          const action=e.action;
+          if(action&&action.type!=="default"){
+            if(node.tagName==="A")node.removeAttribute("href");
+            if(action.type!=="none"){
+              node.tabIndex=0;node.setAttribute("role",action.type==="link"?"link":"button");node.style.cursor="pointer";
+              const activate=event=>{
+                event.preventDefault();
+                if(action.type==="link"&&(/^https:\/\//i.test(action.url)||/^\/(?!\/)[^\\]*$/.test(action.url)))location.assign(action.url);
+                if(action.type==="scroll"){const behavior=matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth";if(action.target==="top")window.scrollTo({top:0,behavior});else document.getElementById(action.target)?.scrollIntoView({behavior});}
+                if(action.type==="popup"){const dialog=document.createElement("dialog");dialog.style.cssText="max-width:min(90vw,480px);background:#111;color:white;border:1px solid #777;padding:24px";const message=document.createElement("p");message.textContent=action.text;message.style.whiteSpace="pre-wrap";const close=document.createElement("button");close.textContent="Close";close.onclick=()=>dialog.close();dialog.append(message,close);document.body.append(dialog);dialog.addEventListener("close",()=>{dialog.remove();node.focus();},{once:true});dialog.showModal();}
+              };
+              node.addEventListener("click",activate);node.addEventListener("keydown",event=>{if(event.key==="Enter"||event.key===" ")activate(event);});
+            }
+          }
           node.dataset.starsCustom=e.id;group.append(node);
           let animation,observer,cleanup=()=>{};
           function setupEffect(){
