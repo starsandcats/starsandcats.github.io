@@ -335,6 +335,7 @@
         document.createElement("div");
 
       slide.className = "slide";
+      slide.dataset.starsItem=item.id;
 
       slide.style.overflow = "hidden";
 
@@ -525,6 +526,7 @@
       );
 
       card.className = "gallery-item";
+      card.dataset.starsItem=item.id;
 
       if (canEnlarge) {
         card.type = "button";
@@ -597,7 +599,7 @@
     const repeats=scrolling?Math.max(1,Math.ceil(window.innerWidth/(items.length*(size+gap)))):1;
     for(let i=0;i<repeats;i++)for(const item of items){
       const card=document.createElement("a");
-      card.href=item.permalink;card.target="_blank";card.rel="noopener noreferrer";
+      card.dataset.starsItem="instagram-"+(item.id||item.permalink);card.href=item.permalink;card.target="_blank";card.rel="noopener noreferrer";
       card.style.width=size+"px";
       const img=document.createElement(item.video?"video":"img");
       if(item.video){img.muted=true;img.defaultMuted=true;img.setAttribute("muted","");img.autoplay=true;img.loop=true;img.playsInline=true;img.poster=item.image;img.src=item.video;const clip=settings.instagramVideoClips?.[item.id]||{};img.dataset.clip=JSON.stringify(clip);bindTickerClip(img,clip);img.style.cssText="display:block;width:100%;height:100%;aspect-ratio:1;object-fit:cover;pointer-events:none";img.addEventListener("error",()=>{const fallback=document.createElement("img");fallback.src=item.image;fallback.alt="Instagram video";img.replaceWith(fallback);},{once:true});}else img.src=item.image;
@@ -1040,16 +1042,11 @@
         renderInstagramTicker();
       });
 
-      function applyNativeLayouts(){
-        const device=window.__starsPreviewDevice||getDevice(wallpaper||content.sections[0]);
-        for(const [key,g] of Object.entries(content.nativeLayouts?.[device]||{})){
-          if(!/^body>([a-z0-9-]+:nth-of-type\([0-9]+\)>?)+$/.test(key)||!g||!["x","y","sx","sy","rotation"].every(k=>Number.isFinite(g[k])))continue;
-          const node=document.querySelector(key);if(!node)continue;
-          node.style.translate=g.x+"px "+g.y+"px";node.style.scale=g.sx+" "+g.sy;node.style.rotate=g.rotation+"deg";
-        }
+      const layouts=content.nativeLayouts||{};
+      if((window.startStarsEditor||Object.keys(layouts).length)&&Object.values(layouts).every(validStarsLayout)){
+        const objects=starsObjects(document,layouts,()=>getDevice(wallpaper||content.sections[0]),!!window.startStarsEditor);
+        window.startStarsEditor?.(objects);
       }
-      new MutationObserver(applyNativeLayouts).observe(document.body,{childList:true,subtree:true});
-      window.addEventListener("resize",applyNativeLayouts);applyNativeLayouts();
       initializeResponsiveUpdates();
 
       console.log(
@@ -1065,6 +1062,589 @@
       initializeFallback();
     }
   }
+
+// Shared by the dashboard, validation API, and generated pages. Both functions
+// are self-contained so sandboxed previews need no network access or eval.
+globalThis.validStarsLayout = function validStarsLayout(map) {
+  const num = {
+    x: [-20000, 20000],
+    y: [-20000, 20000],
+    sx: [0.05, 20],
+    sy: [0.05, 20],
+    rotation: [-360, 360],
+    z: [-999, 999],
+    opacity: [0, 100],
+    radius: [0, 1000],
+    padding: [0, 1000],
+    margin: [-1000, 1000],
+    size: [6, 500],
+    border: [0, 100],
+    duration: [50, 60000],
+    delay: [0, 60000],
+    intensity: [0, 500],
+    repeat: [0, 100],
+    threshold: [0, 100],
+    focalX: [0, 100],
+    focalY: [0, 100],
+    gradientAngle: [0, 360],
+    brightness: [0, 300],
+    blur: [0, 100],
+    width: [1, 20000],
+    height: [1, 20000],
+  };
+  const actions =
+    "none popup link tab show hide toggle scroll play pause lightbox close animate next previous";
+  const options = {
+    kind: "heading text button image video shape line section container gallery slideshow carousel menu logo social popup hotspot spacer top ticker",
+    fit: "fill cover contain",
+    position: "relative fixed sticky absolute",
+    overflow: "hidden visible auto",
+    font: "Arial Georgia Impact Verdana monospace serif",
+    align: "left center right",
+    effect:
+      "none fade slide bounce scale zoom rotate float pulse reveal flip shake blur parallax",
+    trigger: "entrance hover click continuous scroll exit",
+    direction: "left right up down",
+    easing: "linear ease ease-in ease-out ease-in-out",
+    click: actions,
+    hover: actions,
+  };
+  const id = /^v2-[a-z0-9-]{1,100}$/i;
+  const object = (v) => !!v && typeof v === "object" && !Array.isArray(v);
+  return (
+    object(map) &&
+    Object.keys(map).length <= 1000 &&
+    Object.entries(map).every(([k, g]) => {
+      if (
+        k.length > 500 ||
+        !(
+          id.test(k) || /^body>([a-z0-9-]+:nth-of-type\([0-9]+\)>?)+$/.test(k)
+        ) ||
+        !object(g) ||
+        !["x", "y", "sx", "sy", "rotation"].every((p) => Number.isFinite(g[p]))
+      )
+        return false;
+      return Object.entries(g).every(([p, v]) => {
+        if (Object.hasOwn(num, p))
+          return Number.isFinite(v) && v >= num[p][0] && v <= num[p][1];
+        if (Object.hasOwn(options, p))
+          return typeof v === "string" && options[p].split(" ").includes(v);
+        if (["hidden", "locked", "shadow", "bold", "deleted"].includes(p))
+          return typeof v === "boolean";
+        if (p === "media")
+          return (
+            Array.isArray(v) &&
+            v.length <= 40 &&
+            v.every(
+              (path) =>
+                typeof path === "string" &&
+                path.length <= 500 &&
+                !path.includes("..") &&
+                /^images\/[^\\\x00-\x1f]+\.(jpg|jpeg|gif|webp|avif|png|mp4|webm)$/i.test(
+                  path,
+                ),
+            )
+          );
+        if (typeof v !== "string") return false;
+        if (["group", "target", "copy", "parent"].includes(p))
+          return id.test(v);
+        if (["color", "background", "gradient", "stroke"].includes(p))
+          return /^#[a-f0-9]{6}$/i.test(v);
+        if (["url", "swap", "image"].includes(p))
+          return /^(https?:\/\/|\/(?!\/)|#)[^\s\\<>"]{1,2048}$/i.test(v);
+        return (
+          (p === "message" && v.length <= 2000) ||
+          (p === "text" && v.length <= 5000) ||
+          (p === "name" && v.length <= 100)
+        );
+      });
+    })
+  );
+};
+globalThis.starsObjects = function starsObjects(
+  doc,
+  layouts,
+  device,
+  editing = false,
+) {
+  const win = doc.defaultView,
+    nodes = new Map(),
+    ids = new WeakMap(),
+    base = new WeakMap(),
+    animations = new WeakMap();
+  let current = device(),
+    map = layouts[current] || {},
+    pending;
+  const selector =
+    "header,nav,main,section,article,aside,footer,h1,h2,h3,h4,h5,h6,p,a,span,strong,button,img,video,svg,div,figure,figcaption,li,ul,hr,[data-stars-custom]";
+  function hash(str) {
+    let a = 2166136261,
+      b = 5381;
+    for (const c of str) {
+      a = Math.imul(a ^ c.charCodeAt(0), 16777619);
+      b = Math.imul(b, 33) ^ c.charCodeAt(0);
+    }
+    return (a >>> 0).toString(36) + "-" + (b >>> 0).toString(36);
+  }
+  function identify(n) {
+    if (!n || n === doc.body) return "root";
+    if (ids.has(n)) return ids.get(n);
+    const d = n.dataset,
+      tag = n.localName,
+      link = d.previewHref || d.websiteHref || n.getAttribute("href"),
+      src = n
+        .getAttribute("src")
+        ?.split("?")[0]
+        .replace(/^.*?\/images\//, "images/");
+    const label = d.starsCustom || d.starsItem || d.smId || n.id;
+    const role =
+      label ||
+      link ||
+      (n.parentElement?.dataset.starsItem ? "artwork" : src) ||
+      n.getAttribute("aria-label") ||
+      [...n.classList]
+        .filter(
+          (c) =>
+            !["active", "visible", "current", "playing", "show"].includes(c),
+        )
+        .sort()
+        .join(".") ||
+      (!n.children.length ? n.textContent.trim() : "");
+    const key =
+      "v2-" +
+      hash((label ? "" : identify(n.parentElement)) + "|" + tag + "|" + role);
+    ids.set(n, key);
+    return key;
+  }
+  function play(n, g) {
+    animations.get(n)?.cancel();
+    const v = g.intensity ?? 40,
+      x = g.direction === "left" ? -v : g.direction === "right" ? v : 0,
+      y = x ? 0 : g.direction === "down" ? v : -v;
+    const frames = {
+      fade: [{ opacity: 0 }, {}],
+      slide: [
+        { transform: "translate(" + x + "px," + y + "px)", opacity: 0 },
+        {},
+      ],
+      bounce: [{}, { transform: "translateY(-" + v + "px)" }, {}],
+      scale: [{ transform: "scale(0.1)" }, {}],
+      zoom: [{ transform: "scale(" + (1 + v / 100) + ")" }, {}],
+      rotate: [{ transform: "rotate(180deg)" }, {}],
+      float: [{}, { transform: "translateY(-" + v + "px)" }, {}],
+      pulse: [{}, { transform: "scale(" + (1 + v / 200) + ")" }, {}],
+      reveal: [
+        { clipPath: "inset(0 100% 0 0)" },
+        { clipPath: "inset(0 0 0 0)" },
+      ],
+      flip: [{ transform: "perspective(700px) rotateY(90deg)" }, {}],
+      shake: [
+        {},
+        { transform: "translateX(-" + v + "px)" },
+        { transform: "translateX(" + v + "px)" },
+        {},
+      ],
+      blur: [{ filter: "blur(16px)" }, {}],
+      parallax: [
+        { transform: "translateY(" + v + "px)" },
+        { transform: "translateY(-" + v + "px)" },
+      ],
+    }[g.effect];
+    if (!frames || win.matchMedia("(prefers-reduced-motion: reduce)").matches)
+      return;
+    if (g.effect === "fade")
+      frames.splice(
+        0,
+        2,
+        { opacity: 0 },
+        { opacity: Number(win.getComputedStyle(n).opacity) },
+      );
+    const a = n.animate(frames, {
+      duration: g.duration || 750,
+      delay: g.delay || 0,
+      easing: g.easing || "ease-out",
+      iterations:
+        g.trigger === "continuous" || g.repeat === 0 ? Infinity : g.repeat || 1,
+      direction: g.trigger === "exit" ? "reverse" : "normal",
+      composite: g.effect === "fade" ? "replace" : "add",
+    });
+    animations.set(n, a);
+    return a;
+  }
+  function action(n, g, type, e) {
+    const t = nodes.get(g.target) || n,
+      op = g[type];
+    if (!op || op === "none" || (["next","previous"].includes(op) && !e.isTrusted)) return;
+    e.preventDefault();
+    e.stopPropagation();
+    if (op === "tab" && g.url) win.open(g.url, "_blank", "noopener");
+    if (op === "link" && g.url) win.location.assign(g.url);
+    if (op === "scroll") t.scrollIntoView({ behavior: "smooth" });
+    if (op === "animate") play(t, map[g.target] || g);
+    if (["show", "hide", "toggle"].includes(op))
+      t.style.visibility =
+        op === "hide" ||
+        (op === "toggle" && win.getComputedStyle(t).visibility !== "hidden")
+          ? "hidden"
+          : "visible";
+    const media = t.matches("video,img") ? t : t.querySelector("video,img");
+    if (op === "play") media?.play?.()?.catch(() => {});
+    if (op === "pause") media?.pause?.();
+    if (op === "next" || op === "previous")
+      t.querySelector('[aria-label*="' + op + '" i],.' + op)?.click();
+    if (op === "popup") {
+      const popup = doc.createElement("dialog");
+      popup.textContent = g.message || t.textContent;
+      popup.style.cssText =
+        "white-space:pre-wrap;padding:30px;max-width:min(420px,90%);border-radius:16px";
+      const close = doc.createElement("button");
+      close.textContent = "Close";
+      close.onclick = () => popup.close();
+      popup.append(close);
+      popup.onclose = () => popup.remove();
+      doc.body.append(popup);
+      popup.showModal();
+    }
+    if (op === "close") doc.querySelector("dialog[open]")?.close();
+    if (op === "lightbox" && media) {
+      const box = doc.createElement("dialog"),
+        copy = media.cloneNode(false);
+      copy.style.cssText = "max-width:90vw;max-height:85vh;object-fit:contain";
+      copy.controls = true;
+      box.append(copy);
+      box.onclick = () => box.close();
+      box.onclose = () => box.remove();
+      doc.body.append(box);
+      box.showModal();
+    }
+  }
+  function reset(n) {
+    const old = base.get(n);
+    if (!old) return;
+    if (old.parent)
+      old.parent.insertBefore(
+        n,
+        old.next?.parentNode === old.parent ? old.next : null,
+      );
+    old.abort.abort();
+    old.observer?.disconnect();
+    animations.get(n)?.cancel();
+    for (const [p, v] of Object.entries(old.styles)) n.style[p] = v;
+    if (old.text !== undefined) n.textContent = old.text;
+    if (old.src) n.setAttribute("src", old.src);
+    base.delete(n);
+  }
+  function geometry(n, g) {
+    n.style.translate = g.x + "px " + g.y + "px";
+    n.style.scale = g.sx + " " + g.sy;
+    n.style.rotate = g.rotation + "deg";
+  }
+  function apply(n, g) {
+    reset(n);
+    if (!g) return;
+    const old = { styles: {}, abort: new AbortController() };
+    base.set(n, old);
+    const parent = nodes.get(g.parent);
+    if (
+      parent &&
+      parent !== n.parentElement &&
+      !n.contains(parent) &&
+      !parent.matches("video,img,hr")
+    ) {
+      old.parent = n.parentNode;
+      old.next = n.nextSibling;
+      parent.append(n);
+    }
+    const set = (p, v) => {
+      if (v !== undefined) {
+        old.styles[p] = n.style[p];
+        n.style[p] = v;
+      }
+    };
+    for (const p of ["translate", "scale", "rotate"])
+      old.styles[p] = n.style[p];
+    geometry(n, g);
+    for (const [p, k] of Object.entries({
+      radius: "borderRadius",
+      padding: "padding",
+      margin: "margin",
+      size: "fontSize",
+      width: "width",
+      height: "height",
+    }))
+      if (g[p] != null) set(k, g[p] + "px");
+    for (const [p, k] of Object.entries({
+      fit: "objectFit",
+      color: "color",
+      background: "backgroundColor",
+      font: "fontFamily",
+      align: "textAlign",
+      overflow: "overflow",
+      position: "position",
+      z: "zIndex",
+    }))
+      set(k, g[p]);
+    if (g.position === "sticky") set("top", "0px");
+    if (
+      g.z != null &&
+      !g.position &&
+      win.getComputedStyle(n).position === "static"
+    )
+      set("position", "relative");
+    if (g.opacity != null) set("opacity", g.opacity / 100);
+    if (g.hidden) set("visibility", "hidden");
+    if (g.deleted) set("display", "none");
+    if (g.gradient)
+      set(
+        "backgroundImage",
+        "linear-gradient(" +
+          (g.gradientAngle || 0) +
+          "deg," +
+          (g.background || "#000000") +
+          "," +
+          g.gradient +
+          ")",
+      );
+    if (g.focalX != null || g.focalY != null)
+      set("objectPosition", (g.focalX ?? 50) + "% " + (g.focalY ?? 50) + "%");
+    if (g.shadow) set("boxShadow", "0 10px 32px #0008");
+    if (g.bold) set("fontWeight", "700");
+    if (g.border != null)
+      set("border", g.border + "px solid " + (g.stroke || "#ffffff"));
+    if (g.blur != null || g.brightness != null)
+      set(
+        "filter",
+        "blur(" +
+          (g.blur || 0) +
+          "px) brightness(" +
+          (g.brightness ?? 100) +
+          "%)",
+      );
+    if (g.text != null && !n.children.length && !n.matches("img,video,svg")) {
+      old.text = n.textContent;
+      n.textContent = g.text;
+    }
+    if (g.media?.length && n.matches("img,video")) {
+      old.src = n.getAttribute("src");
+      n.src = asset(g.media[0]);
+    }
+    if (g.image && n.matches("img,video")) {
+      old.src = n.getAttribute("src");
+      n.src = g.image;
+    }
+    if (editing) return;
+    const signal = old.abort.signal;
+    for (const [event, p] of [
+      ["click", "click"],
+      ["mouseenter", "hover"],
+    ])
+      n.addEventListener(
+        event,
+        (e) => {
+          if (g.trigger === p) play(n, g);
+          action(n, g, p, e);
+        },
+        { capture: true, signal },
+      );
+    if (g.swap && n.matches("img")) {
+      const src = n.src;
+      n.addEventListener("mouseenter", () => (n.src = g.swap), { signal });
+      n.addEventListener("mouseleave", () => (n.src = src), { signal });
+    }
+    if (!g.effect || g.effect === "none") return;
+    if (g.trigger === "scroll" || g.effect === "parallax") {
+      const a = play(n, g);
+      if (!a) return;
+      a.pause();
+      const update = () => {
+        const r = n.getBoundingClientRect();
+        a.currentTime =
+          (g.delay || 0) +
+          (g.duration || 750) *
+            Math.max(
+              0,
+              Math.min(
+                1,
+                (win.innerHeight - r.top) / (win.innerHeight + r.height),
+              ),
+            );
+      };
+      win.addEventListener("scroll", update, { passive: true, signal });
+      update();
+    } else if (g.trigger === "continuous") play(n, g);
+    else if (!["hover", "click"].includes(g.trigger)) {
+      let seen = false;
+      old.observer = new win.IntersectionObserver(
+        ([r]) => {
+          if (
+            g.trigger === "exit" ? seen && !r.isIntersecting : r.isIntersecting
+          )
+            play(n, g);
+          seen = r.isIntersecting;
+        },
+        { threshold: (g.threshold || 0) / 100 },
+      );
+      old.observer.observe(n);
+    }
+  }
+  function asset(path) {
+    const base = doc.querySelector("base")?.href;
+    const raw = base?.match(
+      /^https:\/\/raw\.githubusercontent\.com\/[^/]+\/[^/]+\/[^/]+\//,
+    );
+    return (
+      (raw?.[0] || "/") + path.split("/").map(encodeURIComponent).join("/")
+    );
+  }
+  function build(k, g) {
+    const type = g.kind;
+    const tags = {
+      heading: "h2",
+      text: "p",
+      button: "button",
+      image: "img",
+      logo: "img",
+      video: "video",
+      section: "section",
+      menu: "nav",
+      popup: "button",
+      social: "a",
+      hotspot: "button",
+      top: "button",
+    };
+    const n = doc.createElement(tags[type] || "div");
+    n.dataset.starsCopy = k;
+    n.style.cssText =
+      "display:block;box-sizing:border-box;position:absolute;left:0;top:0;max-width:100%;z-index:5;color:white;padding:12px;background:#253451";
+    if (type === "top") {
+      n.textContent = "↑";
+      n.onclick = () => win.scrollTo({ top: 0, behavior: "smooth" });
+    }
+    if (type === "video") {
+      n.controls = true;
+      n.playsInline = true;
+    }
+    if (type === "menu") {
+      const nav = doc.querySelector("nav");
+      if (nav)
+        for (const a of nav.querySelectorAll("a")) n.append(a.cloneNode(true));
+    }
+    if (type === "ticker") {
+      const ticker = doc.querySelector(".instagram-ticker");
+      if (ticker) {
+        const copy = ticker.cloneNode(true);
+        copy.querySelectorAll("[id]").forEach((c) => c.removeAttribute("id"));
+        copy.style.cssText = "position:relative;top:0;width:100%";
+        n.append(copy);
+      }
+    }
+    if (["gallery", "slideshow", "carousel"].includes(type)) {
+      const track = doc.createElement("div");
+      track.style.cssText =
+        "display:flex;width:100%;height:100%;gap:8px;overflow:auto;scroll-snap-type:x mandatory";
+      for (const path of g.media || []) {
+        const m = doc.createElement(
+          /\.(webm|mp4)$/i.test(path) ? "video" : "img",
+        );
+        m.controls = true;
+        m.src = asset(path);
+        m.style.cssText =
+          "height:100%;min-width:0;object-fit:cover;scroll-snap-align:start;flex:0 0 " +
+          (type === "gallery" ? "32%" : "100%");
+        track.append(m);
+      }
+      n.append(track);
+      const advance = (dir) =>
+        track.scrollTo({
+          left:
+            (track.scrollLeft + dir * track.clientWidth + track.scrollWidth) %
+            Math.max(1, track.scrollWidth),
+          behavior: "smooth",
+        });
+      for (const dir of [-1, 1]) {
+        const b = doc.createElement("button");
+        b.textContent = dir < 0 ? "‹" : "›";
+        b.setAttribute("aria-label", dir < 0 ? "Previous" : "Next");
+        b.style.cssText =
+          "position:absolute;top:45%;" + (dir < 0 ? "left" : "right") + ":8px";
+        b.onclick = () => advance(dir);
+        n.append(b);
+      }
+      if (type === "slideshow" && !editing) {
+        const timer = win.setInterval(
+          () => (n.isConnected ? advance(1) : win.clearInterval(timer)),
+          5000,
+        );
+      }
+    }
+    if (type === "spacer" || type === "hotspot")
+      n.style.background = "transparent";
+    doc.body.append(n);
+    return n;
+  }
+  function scan() {
+    pending = 0;
+    if (device() !== current) {
+      for (const n of nodes.values()) {
+        reset(n);
+        if (n.dataset.starsCopy) n.remove();
+      }
+      current = device();
+      map = layouts[current] || {};
+    }
+    nodes.clear();
+    for (const n of doc.body.querySelectorAll(selector)) {
+      if (n.closest("[data-stars-ui],[data-stars-copy]")) continue;
+      const key = identify(n);
+      if (!nodes.has(key)) nodes.set(key, n);
+      else if (n.closest(".ticker-track") && map[key] && !base.has(n))
+        apply(n, map[key]);
+    }
+    for (const [k, g] of Object.entries(map)) {
+      if (k.startsWith("body>")) {
+        const n = doc.querySelector(k);
+        if (n && n.matches(selector)) {
+          const id = identify(n);
+          map[id] ??= g;
+          delete map[k];
+        }
+      }
+      if (g.kind && !g.copy && k.startsWith("v2-")) {
+        const n =
+          doc.querySelector('[data-stars-copy="' + k + '"]') || build(k, g);
+        nodes.set(k, n);
+        ids.set(n, k);
+      }
+      if (g.copy && nodes.has(g.copy)) {
+        const src = nodes.get(g.copy);
+        let n = doc.querySelector('[data-stars-copy="' + k + '"]');
+        if (!n) {
+          n = src.cloneNode(true);
+          for (const child of [n, ...n.querySelectorAll("[id]")])
+            child.removeAttribute("id");
+          n.dataset.starsCopy = k;
+          src.after(n);
+        }
+        nodes.set(k, n);
+        ids.set(n, k);
+      }
+    }
+    for (const [key, n] of nodes) {
+      const g = map[key];
+      if (!g || base.has(n)) continue;
+
+      apply(n, g);
+    }
+  }
+  scan();
+  new win.MutationObserver(() => {
+    if (!pending) pending = win.requestAnimationFrame(scan);
+  }).observe(doc.body, { subtree: true, childList: true });
+  win.addEventListener("resize", () => {
+    if (current !== device()) scan();
+  });
+  return { nodes, ids, map, scan, geometry, apply, play, selector };
+};
 
   initialize();
 
