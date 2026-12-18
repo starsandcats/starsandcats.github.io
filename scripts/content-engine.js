@@ -994,7 +994,7 @@
             const g=e.geometry?.[current]||{};
             node.style.position="relative";
             node.style.zIndex=String(Math.max(0,Math.min(99,Number(g.layer)||0)));
-            node.style.transform="translate("+number(g.x,0,-200,200)+"%,"+number(g.y,0,-200,200)+"%) scale("+number(g.width,100,25,200)/100+","+number(g.height,100,25,200)/100+")";
+            node.style.transform="translate("+number(g.x,0,-200,200)+"%,"+number(g.y,0,-200,200)+"%) rotate("+number(g.rotation,0,-180,180)+"deg) scale("+number(g.width,100,25,200)/100+","+number(g.height,100,25,200)/100+")";
             const d=e.design?.[current]||{};
             node.style.color=d.textColor||"";
             node.style.backgroundColor=d.backgroundColor||(e.type==="shape"?"#777":"");
