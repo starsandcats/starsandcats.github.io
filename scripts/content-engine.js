@@ -639,9 +639,14 @@
         const media = createMedia(asset);
         media.style.width = "100%";
         const framing=getItemSettings(section,item,device);
+        card.dataset.starsItem=item.id;
+        const geometry=item.responsive?.[device]?.settings||{};
+        const width=number(geometry.elementWidth,100,25,200),height=number(geometry.elementHeight,100,25,200);
+        card.style.transform="translate("+number(geometry.offsetX,0,-100,100)+"%, "+number(geometry.offsetY,0,-100,100)+"%)";
+        if(width!==100)card.style.flexBasis="calc((100% - "+(gap*(columns-1))+"px) / "+columns+" * "+(width/100)+")";
         const ratio=id==="featured-animation"||asset.type==="video"?"16 / 9":"1";
         const frame=document.createElement("div");
-        frame.style.cssText="width:100%;overflow:hidden;aspect-ratio:"+ratio;
+        frame.style.cssText="width:100%;overflow:hidden;aspect-ratio:"+ratio; if(height!==100){const [rw,rh]=ratio.split("/").map(Number);frame.style.aspectRatio=String(rw/rh*100/height);}
         applyArtworkSettings(media,{...framing,fit:framing.fit||(id==="featured-animation"?"contain":"cover")});
         frame.append(media);
         card.append(frame);
