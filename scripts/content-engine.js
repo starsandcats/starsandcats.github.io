@@ -46,6 +46,7 @@
   /* RESPONSIVE DEVICE DETECTION */
 
   function getDevice(section) {
+    if(["desktop","tablet","mobile"].includes(window.__starsPreviewDevice))return window.__starsPreviewDevice;
     const breakpoints =
       section?.responsive?.breakpoints || {};
 
