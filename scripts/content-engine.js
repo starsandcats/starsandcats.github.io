@@ -1044,6 +1044,21 @@
 
       const layouts=content.nativeLayouts||{};
       if((window.startStarsEditor||Object.keys(layouts).length)&&Object.values(layouts).every(validStarsLayout)){
+        // Mobile offsets were authored in the 390 x 844 StarsManager frame.
+        // Scale that coordinate system as a unit so short viewports scroll
+        // instead of pushing the bottom-anchored links into the ticker.
+        const hero = document.querySelector(".hero");
+        if (hero && !window.__starsPreviewDevice && Object.keys(layouts.mobile || {}).length) {
+          const fitMobileHero = () => {
+            const mobile = getDevice(wallpaper || content.sections[0]) === "mobile";
+            const width = document.documentElement.clientWidth;
+            hero.style.height = mobile ? "844px" : "";
+            hero.style.zoom = mobile && width ? String(width / 390) : "";
+            hero.style.webkitTextSizeAdjust = mobile ? "100%" : "";
+          };
+          fitMobileHero();
+          window.addEventListener("resize", fitMobileHero);
+        }
         const objects=starsObjects(document,layouts,()=>getDevice(wallpaper||content.sections[0]),!!window.startStarsEditor);
         window.startStarsEditor?.(objects);
       }
