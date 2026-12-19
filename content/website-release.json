@@ -1,14 +1,15 @@
 {
   "schemaVersion": 1,
   "managed": {
-    "index.html": "e0aaecd75400b3edfddc441c50ebf4bb303a1514"
+    "index.html": "e0aaecd75400b3edfddc441c50ebf4bb303a1514",
+    "illustrations/index.html": "1dcad41c4794fdc8e50b9b952423c08116c5fc11"
   },
   "changes": [
     {
-      "path": "index.html",
-      "before": "4e7d8ee21a1e03b1cde75e7af5bd0abdcc833e54",
-      "after": "e0aaecd75400b3edfddc441c50ebf4bb303a1514"
+      "path": "illustrations/index.html",
+      "before": "2ca1a26f76cc108d2f12f6614c2550778a2604da",
+      "after": "1dcad41c4794fdc8e50b9b952423c08116c5fc11"
     }
   ],
-  "previous": "0b2566073efebe2cf4db0836284236455080d518"
+  "previous": "87451146b68a5aee9b39baef240c9827d36aef8a"
 }
