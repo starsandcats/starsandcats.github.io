@@ -1044,20 +1044,22 @@
 
       const layouts=content.nativeLayouts||{};
       if((window.startStarsEditor||Object.keys(layouts).length)&&Object.values(layouts).every(validStarsLayout)){
-        // Mobile offsets were authored in the 390 x 844 StarsManager frame.
-        // Scale that coordinate system as a unit so short viewports scroll
-        // instead of pushing the bottom-anchored links into the ticker.
+        // Saved translations are pixels in the editor's device frame. Keep
+        // the header, links and ticker in that same space at every width.
         const hero = document.querySelector(".hero");
-        if (hero && !window.__starsPreviewDevice && Object.keys(layouts.mobile || {}).length) {
-          const fitMobileHero = () => {
-            const mobile = getDevice(wallpaper || content.sections[0]) === "mobile";
+        if (hero && !window.__starsPreviewDevice) {
+          const frames = {desktop: [1920, 1080], mobile: [390, 844]};
+          const fitHero = () => {
+            const device = getDevice(wallpaper || content.sections[0]);
+            const frame = Object.keys(layouts[device] || {}).length && frames[device];
             const width = document.documentElement.clientWidth;
-            hero.style.height = mobile ? "844px" : "";
-            hero.style.zoom = mobile && width ? String(width / 390) : "";
-            hero.style.webkitTextSizeAdjust = mobile ? "100%" : "";
+            hero.classList.toggle("desktop-canvas", device === "desktop" && !!frame);
+            hero.style.height = frame ? frame[1] + "px" : "";
+            hero.style.zoom = frame && width ? String(width / frame[0]) : "";
+            hero.style.webkitTextSizeAdjust = frame ? "100%" : "";
           };
-          fitMobileHero();
-          window.addEventListener("resize", fitMobileHero);
+          fitHero();
+          window.addEventListener("resize", fitHero);
         }
         const objects=starsObjects(document,layouts,()=>getDevice(wallpaper||content.sections[0]),!!window.startStarsEditor);
         window.startStarsEditor?.(objects);
